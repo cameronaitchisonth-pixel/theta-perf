@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 THETA_SRC = ROOT / "vendor" / "theta" / "src"
 THETA_COMMIT = "7953fb4206bb00522661e397c56a4da22c9bd74d"
 
-os.environ.setdefault("HF_HOME", "/steam/huggingface")
+if Path("/steam/huggingface").is_dir():   # the original machine's model cache; elsewhere the default HF cache
+    os.environ.setdefault("HF_HOME", "/steam/huggingface")
 if str(THETA_SRC) not in sys.path:
     sys.path.insert(0, str(THETA_SRC))
 warnings.filterwarnings("ignore", message=".*(Flash|Memory efficient|Mem Efficient|cuDNN) .*")

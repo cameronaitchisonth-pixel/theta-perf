@@ -1,0 +1,212 @@
+-- 2026-12-09T14:01:25-05:00 AC=1 profile=performance
+== step, theta-200M (with profile)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 5172.74it/s]
+/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+adam                                  1.06 ms/step     1.00x adam
+adam-graph                            1.16 ms/step     1.09x adam
+latent-reference                     63.79 ms/step    60.00x adam
+latent-fast                          13.23 ms/step    12.44x adam
+latent-fast-graph                    13.26 ms/step    12.47x adam
+latent-fast-autocast-bfloat16        10.58 ms/step     9.95x adam
+latent-fast-bfloat16                 11.46 ms/step    10.78x adam
+latent-fast-bfloat16-graph            4.82 ms/step     4.54x adam
+latent-fast-bfloat16-compile          5.54 ms/step     5.21x adam
+latent-fast-bfloat16-compile-graph      4.13 ms/step     3.88x adam
+-> /home/cameron/theta-perf/results/step_nvidia-rtx-pro-2000-blackwell-generation-laptop-gpu_theta-200M.json
+-- 2026-12-09T14:01:47-05:00 AC=1 profile=performance
+== step, theta-1B
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/285 [00:00<?, ?it/s]Loading weights: 100%|██████████| 285/285 [00:00<00:00, 18746.60it/s]
+/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+adam                                  1.07 ms/step     1.00x adam
+adam-graph                            1.16 ms/step     1.08x adam
+latent-reference                     65.38 ms/step    60.84x adam
+latent-fast                          52.01 ms/step    48.40x adam
+latent-fast-graph                    51.56 ms/step    47.98x adam
+latent-fast-autocast-bfloat16        21.57 ms/step    20.07x adam
+latent-fast-bfloat16                 14.77 ms/step    13.75x adam
+latent-fast-bfloat16-graph           13.94 ms/step    12.97x adam
+latent-fast-bfloat16-compile         11.61 ms/step    10.80x adam
+latent-fast-bfloat16-compile-graph     11.45 ms/step    10.65x adam
+-> /home/cameron/theta-perf/results/step_nvidia-rtx-pro-2000-blackwell-generation-laptop-gpu_theta-1B.json
+-- 2026-12-09T14:02:07-05:00 AC=1 profile=performance
+== GEMM throughput at 126 tokens
+/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+float32   c_attn       fwd  X@W^T  126x1024x3072       117.3 us   6.76 TFLOPS
+float32   c_attn       bwd  dY@W  126x3072x1024       116.7 us   6.79 TFLOPS
+float32   attn.c_proj  fwd  X@W^T  126x1024x1024        69.9 us   3.78 TFLOPS
+float32   attn.c_proj  bwd  dY@W  126x1024x1024        47.0 us   5.62 TFLOPS
+float32   mlp.c_fc     fwd  X@W^T  126x1024x4096       173.8 us   6.08 TFLOPS
+float32   mlp.c_fc     bwd  dY@W  126x4096x1024       164.6 us   6.42 TFLOPS
+float32   mlp.c_proj   fwd  X@W^T  126x4096x1024       217.4 us   4.86 TFLOPS
+float32   mlp.c_proj   bwd  dY@W  126x1024x4096       162.0 us   6.53 TFLOPS
+float32   per layer (fwd + input-grad): 1.069 ms
+
+float16   c_attn       fwd  X@W^T  126x1024x3072        18.7 us  42.45 TFLOPS
+float16   c_attn       bwd  dY@W  126x3072x1024        22.6 us  35.14 TFLOPS
+float16   attn.c_proj  fwd  X@W^T  126x1024x1024         9.0 us  29.25 TFLOPS
+float16   attn.c_proj  bwd  dY@W  126x1024x1024         8.9 us  29.62 TFLOPS
+float16   mlp.c_fc     fwd  X@W^T  126x1024x4096        24.7 us  42.74 TFLOPS
+float16   mlp.c_fc     bwd  dY@W  126x4096x1024        36.9 us  28.67 TFLOPS
+float16   mlp.c_proj   fwd  X@W^T  126x4096x1024        33.0 us  32.02 TFLOPS
+float16   mlp.c_proj   bwd  dY@W  126x1024x4096        27.0 us  39.09 TFLOPS
+float16   per layer (fwd + input-grad): 0.181 ms
+
+bfloat16  c_attn       fwd  X@W^T  126x1024x3072        18.4 us  43.15 TFLOPS
+bfloat16  c_attn       bwd  dY@W  126x3072x1024        22.5 us  35.16 TFLOPS
+bfloat16  attn.c_proj  fwd  X@W^T  126x1024x1024         9.0 us  29.34 TFLOPS
+bfloat16  attn.c_proj  bwd  dY@W  126x1024x1024         8.9 us  29.64 TFLOPS
+bfloat16  mlp.c_fc     fwd  X@W^T  126x1024x4096        23.1 us  45.74 TFLOPS
+bfloat16  mlp.c_fc     bwd  dY@W  126x4096x1024        31.2 us  33.88 TFLOPS
+bfloat16  mlp.c_proj   fwd  X@W^T  126x4096x1024        35.8 us  29.53 TFLOPS
+bfloat16  mlp.c_proj   bwd  dY@W  126x1024x4096        26.4 us  40.00 TFLOPS
+bfloat16  per layer (fwd + input-grad): 0.175 ms
+
+-> /home/cameron/theta-perf/results/gemm_T126_d1024.json
+/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+float32   c_attn       fwd  X@W^T  126x1536x4608       306.4 us   5.82 TFLOPS
+float32   c_attn       bwd  dY@W  126x4608x1536       292.4 us   6.10 TFLOPS
+float32   attn.c_proj  fwd  X@W^T  126x1536x1536       150.3 us   3.95 TFLOPS
+float32   attn.c_proj  bwd  dY@W  126x1536x1536       103.2 us   5.76 TFLOPS
+float32   mlp.c_fc     fwd  X@W^T  126x1536x6144       489.3 us   4.86 TFLOPS
+float32   mlp.c_fc     bwd  dY@W  126x6144x1536       397.3 us   5.99 TFLOPS
+float32   mlp.c_proj   fwd  X@W^T  126x6144x1536       451.8 us   5.26 TFLOPS
+float32   mlp.c_proj   bwd  dY@W  126x1536x6144       382.2 us   6.22 TFLOPS
+float32   per layer (fwd + input-grad): 2.573 ms
+
+float16   c_attn       fwd  X@W^T  126x1536x4608        40.2 us  44.32 TFLOPS
+float16   c_attn       bwd  dY@W  126x4608x1536        37.5 us  47.56 TFLOPS
+float16   attn.c_proj  fwd  X@W^T  126x1536x1536        15.2 us  39.12 TFLOPS
+float16   attn.c_proj  bwd  dY@W  126x1536x1536        16.5 us  35.98 TFLOPS
+float16   mlp.c_fc     fwd  X@W^T  126x1536x6144        66.1 us  35.96 TFLOPS
+float16   mlp.c_fc     bwd  dY@W  126x6144x1536        76.7 us  31.01 TFLOPS
+float16   mlp.c_proj   fwd  X@W^T  126x6144x1536        62.9 us  37.80 TFLOPS
+float16   mlp.c_proj   bwd  dY@W  126x1536x6144        70.2 us  33.88 TFLOPS
+float16   per layer (fwd + input-grad): 0.385 ms
+
+bfloat16  c_attn       fwd  X@W^T  126x1536x4608        39.2 us  45.47 TFLOPS
+bfloat16  c_attn       bwd  dY@W  126x4608x1536        36.6 us  48.77 TFLOPS
+bfloat16  attn.c_proj  fwd  X@W^T  126x1536x1536        13.4 us  44.30 TFLOPS
+bfloat16  attn.c_proj  bwd  dY@W  126x1536x1536        13.3 us  44.65 TFLOPS
+bfloat16  mlp.c_fc     fwd  X@W^T  126x1536x6144        68.2 us  34.87 TFLOPS
+bfloat16  mlp.c_fc     bwd  dY@W  126x6144x1536        75.1 us  31.67 TFLOPS
+bfloat16  mlp.c_proj   fwd  X@W^T  126x6144x1536        62.1 us  38.28 TFLOPS
+bfloat16  mlp.c_proj   bwd  dY@W  126x1536x6144        68.7 us  34.62 TFLOPS
+bfloat16  per layer (fwd + input-grad): 0.377 ms
+
+-> /home/cameron/theta-perf/results/gemm_T126_d1536.json
+-- 2026-12-09T14:02:11-05:00 AC=1 profile=performance
+== TunableOp: tune the decoder's bf16 GEMM shapes, then use only those
+/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+bfloat16  c_attn       fwd  X@W^T  126x1024x3072        18.3 us  43.22 TFLOPS
+bfloat16  c_attn       bwd  dY@W  126x3072x1024        22.0 us  36.10 TFLOPS
+bfloat16  attn.c_proj  fwd  X@W^T  126x1024x1024        10.0 us  26.47 TFLOPS
+bfloat16  attn.c_proj  bwd  dY@W  126x1024x1024        10.0 us  26.41 TFLOPS
+bfloat16  mlp.c_fc     fwd  X@W^T  126x1024x4096        23.8 us  44.36 TFLOPS
+bfloat16  mlp.c_fc     bwd  dY@W  126x4096x1024        30.7 us  34.42 TFLOPS
+bfloat16  mlp.c_proj   fwd  X@W^T  126x4096x1024        34.9 us  30.28 TFLOPS
+bfloat16  mlp.c_proj   bwd  dY@W  126x1024x4096        26.6 us  39.72 TFLOPS
+bfloat16  per layer (fwd + input-grad): 0.176 ms
+
+-> /home/cameron/theta-perf/results/gemm_T126_d1024+tunableop.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 14060.12it/s]
+/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+latent-fast-bfloat16-graph+tunableop      5.07 ms/step     4.77x adam
+latent-fast-bfloat16-compile-graph+tunableop      4.10 ms/step     3.86x adam
+-> /home/cameron/theta-perf/results/step_nvidia-rtx-pro-2000-blackwell-generation-laptop-gpu_theta-200M.json
+-- 2026-12-09T14:02:21-05:00 AC=1 profile=performance
+== run to 66%, theta-200M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 7573.30it/s]
+/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+seed 2001 adam                          8110 steps  train    11.5 s (  1.42 ms/step)  eval   21.3 s  setup   0.0 s
+seed 2001 adam-graph                    6970 steps  train     9.5 s (  1.37 ms/step)  eval   18.5 s  setup   0.0 s
+seed 2001 latent-reference              3320 steps  train   131.2 s ( 39.53 ms/step)  eval   57.7 s  setup   0.7 s
+seed 2001 latent-fast                   3220 steps  train    44.1 s ( 13.68 ms/step)  eval   10.6 s  setup   0.0 s
+seed 2001 latent-fast-bfloat16-compile-graph  3140 steps  train    13.2 s (  4.21 ms/step)  eval    8.9 s  setup   1.9 s
+seed 2002 adam                          9850 steps  train    13.9 s (  1.41 ms/step)  eval   26.1 s  setup   0.0 s
+seed 2002 adam-graph                    9130 steps  train    12.5 s (  1.37 ms/step)  eval   24.2 s  setup   0.0 s
+seed 2002 latent-reference              2510 steps  train   123.3 s ( 49.14 ms/step)  eval   59.8 s  setup   0.0 s
+seed 2002 latent-fast                   2630 steps  train    37.0 s ( 14.07 ms/step)  eval    9.0 s  setup   0.2 s
+seed 2002 latent-fast-bfloat16-compile-graph  3050 steps  train    12.9 s (  4.24 ms/step)  eval    8.7 s  setup   0.2 s
+seed 2003 adam                          8060 steps  train    12.1 s (  1.50 ms/step)  eval   22.1 s  setup   0.0 s
+seed 2003 adam-graph                    8670 steps  train    12.3 s (  1.41 ms/step)  eval   23.9 s  setup   0.0 s
+seed 2003 latent-reference              3920 steps  train   152.1 s ( 38.80 ms/step)  eval   69.8 s  setup   0.0 s
+seed 2003 latent-fast                   2960 steps  train    41.0 s ( 13.87 ms/step)  eval    9.9 s  setup   0.0 s
+seed 2003 latent-fast-bfloat16-compile-graph  3280 steps  train    14.3 s (  4.35 ms/step)  eval    9.7 s  setup   0.2 s
+seed 2004 adam                          7960 steps  train    11.4 s (  1.43 ms/step)  eval   21.0 s  setup   0.0 s
+seed 2004 adam-graph                    7260 steps  train     9.9 s (  1.36 ms/step)  eval   19.1 s  setup   0.0 s
+seed 2004 latent-reference              3150 steps  train   152.7 s ( 48.49 ms/step)  eval   84.0 s  setup   0.1 s
+seed 2004 latent-fast                   3270 steps  train    46.6 s ( 14.24 ms/step)  eval   11.4 s  setup   0.2 s
+seed 2004 latent-fast-bfloat16-compile-graph  3350 steps  train    14.7 s (  4.39 ms/step)  eval   10.1 s  setup   0.1 s
+seed 2005 adam                          7000 steps  train    10.9 s (  1.56 ms/step)  eval   19.5 s  setup   0.0 s
+seed 2005 adam-graph                    7530 steps  train    10.7 s (  1.42 ms/step)  eval   21.0 s  setup   0.0 s
+seed 2005 latent-reference              2890 steps  train   137.9 s ( 47.71 ms/step)  eval   65.6 s  setup   0.0 s
+seed 2005 latent-fast                   3250 steps  train    45.1 s ( 13.89 ms/step)  eval   11.0 s  setup   0.0 s
+seed 2005 latent-fast-bfloat16-compile-graph  2680 steps  train    11.3 s (  4.23 ms/step)  eval    7.7 s  setup   0.1 s
+-> /home/cameron/theta-perf/results/lopt_nvidia-rtx-pro-2000-blackwell-generation-laptop-gpu_theta-200M.json
+-- 2026-12-09T14:31:33-05:00 AC=1 profile=performance
+== refinement (8 windows per batch, as in the notebook)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 14390.74it/s]
+/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+50 windows of 2048 tokens
+original 85.1%  decoded 39.6%
+Traceback (most recent call last):
+  File "/home/cameron/theta-perf/bench_refine.py", line 154, in <module>
+    main()
+  File "/home/cameron/theta-perf/bench_refine.py", line 137, in main
+    lat, step, total, errs = refine(pipe, encoded, windows, args.windows_per_batch, args.steps, impl, amp, ac)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/bench_refine.py", line 86, in refine
+    errors = ((decode(z) - tokens) ** 2 * mask).sum((1, 2)) / denom
+               ^^^^^^^^^
+  File "/home/cameron/theta-perf/bench_refine.py", line 69, in decode
+    return model.decode(z, positions, signals=signals)        # -> CPU, as in the notebook
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/vendor/theta/src/theta/modeling.py", line 36, in decode
+    return self.autoencoder.batch_decode(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/vendor/theta/src/theta/model/autoencoder.py", line 180, in batch_decode
+    self.decoder(batch, pos, self._conditions("decoder", prepared)).cpu()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/vendor/theta/src/theta/model/transformer.py", line 53, in forward
+    x = self.transformer(x, condition=None if adaln is None else sum(adaln))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/vendor/theta/src/theta/model/gpt_transformer.py", line 39, in forward
+    x = block(x, condition)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cameron/theta-perf/vendor/theta/src/theta/model/gpt_transformer.py", line 85, in forward
+    h = self.ln_2(x) * (1 + scale_2) + shift_2
+                        ~~^~~~~~~~~
+RuntimeError: NVML_SUCCESS == DriverAPI::get()->nvmlInit_v2_() INTERNAL ASSERT FAILED at "/pytorch/c10/cuda/CUDACachingAllocator.cpp":1090, please report a bug to PyTorch. 
+-- 2026-12-09T14:32:07-05:00 AC=1 profile=performance
+== done

@@ -1,0 +1,41 @@
+{
+ "device": "NVIDIA RTX PRO 2000 Blackwell Generation Laptop GPU (CUDA 13.0)",
+ "torch": "2.9.1+cu130",
+ "theta_commit": "7953fb4206bb00522661e397c56a4da22c9bd74d",
+ "backbone": "theta-200M",
+ "windows": 50,
+ "windows_per_batch": 2,
+ "steps": 10,
+ "variants": {
+  "reference": {
+   "s_per_step_median": 0.5494887490058318,
+   "total_s": 146.1259561459883,
+   "mean_rel_error": 0.24566641449928284,
+   "peak_mem_gb": 3.640934467315674,
+   "acc": 58.73
+  },
+  "fast": {
+   "s_per_step_median": 0.5222493260516785,
+   "total_s": 136.35506495600566,
+   "mean_rel_error": 0.24566644430160522,
+   "peak_mem_gb": 2.661276340484619,
+   "acc": 58.73
+  },
+  "fast-autocast-bfloat16": {
+   "s_per_step_median": 0.12494646600680426,
+   "total_s": 33.03199952200521,
+   "mean_rel_error": 0.24563093483448029,
+   "peak_mem_gb": 2.4041428565979004,
+   "acc": 58.67
+  },
+  "fast-bfloat16": {
+   "s_per_step_median": 0.1225138150039129,
+   "total_s": 32.26388959103497,
+   "mean_rel_error": 0.24559101462364197,
+   "peak_mem_gb": 2.4120168685913086,
+   "acc": 58.61
+  }
+ },
+ "original_acc": 85.12,
+ "decoded_baseline_acc": 39.64
+}

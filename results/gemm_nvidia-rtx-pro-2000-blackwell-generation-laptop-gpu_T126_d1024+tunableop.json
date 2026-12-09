@@ -1,0 +1,70 @@
+{
+ "device": "NVIDIA RTX PRO 2000 Blackwell Generation Laptop GPU (CUDA 13.0)",
+ "torch": "2.9.1+cu130",
+ "rows": [
+  {
+   "dtype": "bfloat16",
+   "linear": "c_attn",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x3072",
+   "us": 22.34016021247953,
+   "tflops": 35.484233257968015
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "c_attn",
+   "gemm": "bwd  dY@W",
+   "shape": "126x3072x1024",
+   "us": 21.916724799666554,
+   "tflops": 36.16979558971606
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "attn.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x1024",
+   "us": 9.077269933186471,
+   "tflops": 29.110200968458056
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "attn.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x1024",
+   "us": 8.898569794837385,
+   "tflops": 29.694788948365918
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_fc",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x4096",
+   "us": 27.046790055464953,
+   "tflops": 39.07911459483653
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_fc",
+   "gemm": "bwd  dY@W",
+   "shape": "126x4096x1024",
+   "us": 28.877860167995095,
+   "tflops": 36.60120943349598
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x4096x1024",
+   "us": 34.98523001326248,
+   "tflops": 30.211738142047867
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x4096",
+   "us": 26.951399922836572,
+   "tflops": 39.217428817284116
+  }
+ ]
+}

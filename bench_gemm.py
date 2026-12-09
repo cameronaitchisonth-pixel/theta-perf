@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 
 import torch
 
@@ -42,7 +43,8 @@ def main():
                 print(f"{dt:9s} {name:12s} {kind}  {rows[-1]['shape']:16s} {s * 1e6:8.1f} us  {rows[-1]['tflops']:5.2f} TFLOPS",
                       flush=True)
         print(f"{dt:9s} per layer (fwd + input-grad): {total * 1e3:.3f} ms\n", flush=True)
-    out = ROOT / "results" / f"gemm_T{T}_d{d}{variant_suffix()}.json"
+    tag = re.sub(r"[^A-Za-z0-9]+", "-", torch.cuda.get_device_name(0) if DEVICE == "cuda" else "cpu").strip("-").lower()
+    out = ROOT / "results" / f"gemm_{tag}_T{T}_d{d}{variant_suffix()}.json"
     out.write_text(json.dumps({"device": device_name(), "torch": torch.__version__, "rows": rows}, indent=1))
     print(f"-> {out}")
 
