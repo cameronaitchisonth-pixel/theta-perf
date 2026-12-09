@@ -1,0 +1,39 @@
+{
+ "device": "AMD Radeon Graphics (gfx1030, ROCm 6.4.43484)",
+ "torch": "2.9.1+rocm6.4",
+ "theta_commit": "7953fb4206bb00522661e397c56a4da22c9bd74d",
+ "backbone": "theta-200M",
+ "windows": 50,
+ "windows_per_batch": 2,
+ "steps": 10,
+ "variants": {
+  "reference": {
+   "s_per_step_median": 0.4627978880889714,
+   "total_s": 121.25544756697491,
+   "mean_rel_error": 0.24566595256328583,
+   "peak_mem_gb": 6.124912738800049,
+   "acc": 58.76
+  },
+  "fast": {
+   "s_per_step_median": 0.4412993669975549,
+   "total_s": 115.46764850104228,
+   "mean_rel_error": 0.24566590785980225,
+   "peak_mem_gb": 5.092381000518799
+  },
+  "fast-autocast-float16": {
+   "s_per_step_median": 0.37934048287570477,
+   "total_s": 99.41927063185722,
+   "mean_rel_error": 0.2459392100572586,
+   "peak_mem_gb": 4.918797016143799
+  },
+  "fast-float16": {
+   "s_per_step_median": 0.37919429782778025,
+   "total_s": 99.3759528780356,
+   "mean_rel_error": 0.2459392100572586,
+   "peak_mem_gb": 5.100028038024902,
+   "acc": 59.04
+  }
+ },
+ "original_acc": 85.12,
+ "decoded_baseline_acc": 39.64
+}

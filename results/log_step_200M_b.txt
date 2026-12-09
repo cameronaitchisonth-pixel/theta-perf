@@ -1,0 +1,14 @@
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 27328.42it/s]
+[W1209 12:03:02.551977139 collection.cpp:1133] Warning: ROCTracer produced duplicate flow start: 1 (function operator())
+adam                                  3.47 ms/step     1.00x adam
+adam-graph                            3.35 ms/step     0.97x adam
+latent-reference                     23.28 ms/step     6.71x adam
+latent-fast                          20.02 ms/step     5.77x adam
+latent-fast-graph                    19.06 ms/step     5.49x adam
+latent-fast-autocast-float16         21.70 ms/step     6.25x adam
+latent-fast-float16                  20.48 ms/step     5.90x adam
+latent-fast-float16-graph            19.56 ms/step     5.64x adam
+-> /home/cameron/Projects/theta-perf/results/step_amd-radeon-graphics_theta-200M.json

@@ -1,0 +1,134 @@
+{
+ "device": "AMD Radeon Graphics (gfx1030, ROCm 6.4.43484)",
+ "torch": "2.9.1+rocm6.4",
+ "rows": [
+  {
+   "dtype": "float32",
+   "linear": "c_attn",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1536x4608",
+   "us": 226.39244562014937,
+   "tflops": 7.878477442629179
+  },
+  {
+   "dtype": "float32",
+   "linear": "c_attn",
+   "gemm": "bwd  dY@W",
+   "shape": "126x4608x1536",
+   "us": 231.3380443956703,
+   "tflops": 7.71004951070375
+  },
+  {
+   "dtype": "float32",
+   "linear": "attn.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1536x1536",
+   "us": 108.37069479748607,
+   "tflops": 5.4861934133672445
+  },
+  {
+   "dtype": "float32",
+   "linear": "attn.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1536x1536",
+   "us": 90.94427921809256,
+   "tflops": 6.537438056705397
+  },
+  {
+   "dtype": "float32",
+   "linear": "mlp.c_fc",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1536x6144",
+   "us": 322.4736894480884,
+   "tflops": 7.374773340641288
+  },
+  {
+   "dtype": "float32",
+   "linear": "mlp.c_fc",
+   "gemm": "bwd  dY@W",
+   "shape": "126x6144x1536",
+   "us": 294.8546502739191,
+   "tflops": 8.065568461581618
+  },
+  {
+   "dtype": "float32",
+   "linear": "mlp.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x6144x1536",
+   "us": 333.24421499855816,
+   "tflops": 7.136419061349017
+  },
+  {
+   "dtype": "float32",
+   "linear": "mlp.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1536x6144",
+   "us": 286.7228153627366,
+   "tflops": 8.29431855637769
+  },
+  {
+   "dtype": "float16",
+   "linear": "c_attn",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1536x4608",
+   "us": 144.50774993747473,
+   "tflops": 12.342782838787095
+  },
+  {
+   "dtype": "float16",
+   "linear": "c_attn",
+   "gemm": "bwd  dY@W",
+   "shape": "126x4608x1536",
+   "us": 146.62555418908596,
+   "tflops": 12.164508334610368
+  },
+  {
+   "dtype": "float16",
+   "linear": "attn.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1536x1536",
+   "us": 83.41648965142667,
+   "tflops": 7.127398845053552
+  },
+  {
+   "dtype": "float16",
+   "linear": "attn.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1536x1536",
+   "us": 71.6530391946435,
+   "tflops": 8.297520924198922
+  },
+  {
+   "dtype": "float16",
+   "linear": "mlp.c_fc",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1536x6144",
+   "us": 196.63746003061533,
+   "tflops": 12.094187789192011
+  },
+  {
+   "dtype": "float16",
+   "linear": "mlp.c_fc",
+   "gemm": "bwd  dY@W",
+   "shape": "126x6144x1536",
+   "us": 189.40387526527047,
+   "tflops": 12.556080833453079
+  },
+  {
+   "dtype": "float16",
+   "linear": "mlp.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x6144x1536",
+   "us": 240.67180464044213,
+   "tflops": 9.881383369991882
+  },
+  {
+   "dtype": "float16",
+   "linear": "mlp.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1536x6144",
+   "us": 180.04056997597218,
+   "tflops": 13.209080421803739
+  }
+ ]
+}

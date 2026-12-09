@@ -1,0 +1,15 @@
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 26139.48it/s]
+seed 2001 adam#rerun                    7180 steps  train    24.9 s (  3.47 ms/step)  eval    8.1 s  setup   0.0 s
+seed 2001 latent-reference#rerun        3240 steps  train    76.0 s ( 23.45 ms/step)  eval   23.5 s  setup   0.5 s
+seed 2003 adam#rerun                    8240 steps  train    28.2 s (  3.42 ms/step)  eval    9.3 s  setup   0.0 s
+seed 2003 latent-reference#rerun        3270 steps  train    76.5 s ( 23.41 ms/step)  eval   23.8 s  setup   0.0 s
+-> /home/cameron/Projects/theta-perf/results/lopt_amd-radeon-graphics_theta-200M.json
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 24311.66it/s]
+seed 2001 latent-fast-float16-compile-graph+tunableop#rerun  3300 steps  train    36.4 s ( 11.02 ms/step)  eval    5.0 s  setup   2.8 s
+-> /home/cameron/Projects/theta-perf/results/lopt_amd-radeon-graphics_theta-200M.json

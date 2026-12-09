@@ -1,0 +1,30 @@
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 27657.85it/s]
+seed 2001 adam                          7180 steps  train    24.9 s (  3.47 ms/step)  eval   11.1 s  setup   0.0 s
+seed 2001 latent-reference              2860 steps  train    67.1 s ( 23.46 ms/step)  eval   20.8 s  setup   0.5 s
+seed 2001 latent-fast                   3300 steps  train    66.2 s ( 20.05 ms/step)  eval    6.9 s  setup   0.0 s
+seed 2002 adam                         10000 steps (not reached)  train    34.3 s (  3.43 ms/step)  eval   11.4 s  setup   0.0 s
+seed 2002 latent-reference              3290 steps  train    77.0 s ( 23.41 ms/step)  eval   23.9 s  setup   0.0 s
+seed 2002 latent-fast                   3120 steps  train    62.6 s ( 20.07 ms/step)  eval    6.5 s  setup   0.0 s
+seed 2003 adam                          8240 steps  train    28.3 s (  3.43 ms/step)  eval    9.3 s  setup   0.0 s
+seed 2003 latent-reference              3820 steps  train    89.7 s ( 23.49 ms/step)  eval   27.8 s  setup   0.0 s
+seed 2003 latent-fast                   2930 steps  train    58.8 s ( 20.08 ms/step)  eval    6.1 s  setup   0.0 s
+seed 2004 adam                          8150 steps  train    28.0 s (  3.43 ms/step)  eval    9.3 s  setup   0.0 s
+seed 2004 latent-reference              3130 steps  train    73.5 s ( 23.48 ms/step)  eval   22.8 s  setup   0.0 s
+seed 2004 latent-fast                   3170 steps  train    63.6 s ( 20.07 ms/step)  eval    6.6 s  setup   0.0 s
+seed 2005 adam                          6870 steps  train    23.6 s (  3.43 ms/step)  eval    7.8 s  setup   0.0 s
+seed 2005 latent-reference              2840 steps  train    66.7 s ( 23.49 ms/step)  eval   20.7 s  setup   0.0 s
+seed 2005 latent-fast                   2690 steps  train    54.0 s ( 20.08 ms/step)  eval    5.6 s  setup   0.0 s
+-> /home/cameron/Projects/theta-perf/results/lopt_amd-radeon-graphics_theta-200M.json
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 28837.56it/s]
+seed 2001 latent-fast-float16-compile-graph+tunableop  3360 steps  train    37.1 s ( 11.03 ms/step)  eval    5.2 s  setup   2.8 s
+seed 2002 latent-fast-float16-compile-graph+tunableop  3120 steps  train    34.4 s ( 11.03 ms/step)  eval    4.8 s  setup   0.1 s
+seed 2003 latent-fast-float16-compile-graph+tunableop  3310 steps  train    36.5 s ( 11.02 ms/step)  eval    5.1 s  setup   0.1 s
+seed 2004 latent-fast-float16-compile-graph+tunableop  3130 steps  train    34.6 s ( 11.05 ms/step)  eval    4.8 s  setup   0.1 s
+seed 2005 latent-fast-float16-compile-graph+tunableop  2670 steps  train    29.5 s ( 11.06 ms/step)  eval    4.1 s  setup   0.1 s
+-> /home/cameron/Projects/theta-perf/results/lopt_amd-radeon-graphics_theta-200M.json

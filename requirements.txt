@@ -1,0 +1,11 @@
+# torch/torchvision: install the build for your GPU first, e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm6.4   (AMD)
+#   pip install torch torchvision                                                       (NVIDIA)
+# measured with torch 2.9.1+rocm6.4 / torchvision 0.24.1+rocm6.4
+numpy
+transformers==5.24.1
+diffusers==0.43.0
+huggingface-hub
+safetensors
+timm
+pytest

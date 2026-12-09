@@ -1,0 +1,214 @@
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 26213.36it/s]
+[W1209 12:05:56.647091888 collection.cpp:1133] Warning: ROCTracer produced duplicate flow start: 1 (function operator())
+adam+tunableop                        3.47 ms/step     1.00x adam
+adam-graph+tunableop                  3.35 ms/step     0.96x adam
+latent-reference+tunableop           20.91 ms/step     6.02x adam
+latent-fast+tunableop                17.40 ms/step     5.01x adam
+latent-fast-graph+tunableop          16.45 ms/step     4.74x adam
+latent-fast-autocast-float16+tunableop     17.09 ms/step     4.92x adam
+latent-fast-float16+tunableop        15.47 ms/step     4.46x adam
+latent-fast-float16-graph+tunableop     14.46 ms/step     4.16x adam
+/home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/torch/_inductor/compile_fx.py:312: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+W1209 12:06:13.819000 2322538 torch/_inductor/utils.py:1606] [0/0] GPU arch does not support max_autotune_gemm mode usage
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmps4edy4le/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmps4edy4le/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmphv_jk0_r/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmphv_jk0_r/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmp0rhgymoz/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmp0rhgymoz/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmp6w42vfgp/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmp6w42vfgp/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpbtwtqun1/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpbtwtqun1/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpinvstan4/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpinvstan4/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpzj4h3xbv/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpzj4h3xbv/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpzg3rw0dy/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpzg3rw0dy/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpjtaqkwi3/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpjtaqkwi3/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpzoeiyog0/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpzoeiyog0/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpcapjmyxs/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpcapjmyxs/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpcmc48cxy/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpcmc48cxy/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpwmt4r57x/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpwmt4r57x/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmp95h4xjfj/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmp95h4xjfj/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/cameron/miniconda3/include/python3.13/Python.h:14,
+                 from /tmp/tmpikkbvk42/__triton_launcher.c:5:
+/home/cameron/miniconda3/include/python3.13/pyconfig.h:1961:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1961 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h:11,
+                 from /home/cameron/Projects/rocm-bench/venv-rocm/lib/python3.13/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from /tmp/tmpikkbvk42/__triton_launcher.c:3:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+latent-fast-float16-compile+tunableop     11.30 ms/step     3.25x adam
+latent-fast-float16-compile-graph+tunableop     10.98 ms/step     3.16x adam
+-> /home/cameron/Projects/theta-perf/results/step_amd-radeon-graphics_theta-200M.json

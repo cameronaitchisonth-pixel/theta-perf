@@ -1,0 +1,6 @@
+.venv/
+data/
+vendor/
+__pycache__/
+*.pyc
+results/traces/

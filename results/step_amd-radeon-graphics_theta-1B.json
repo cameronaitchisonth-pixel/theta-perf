@@ -1,0 +1,1708 @@
+{
+ "device": "AMD Radeon Graphics (gfx1030, ROCm 6.4.43484)",
+ "torch": "2.9.1+rocm6.4",
+ "theta_commit": "7953fb4206bb00522661e397c56a4da22c9bd74d",
+ "backbone": "theta-1B",
+ "variants": {
+  "adam": {
+   "ms_per_step": 3.470744681544602,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 2.9928664,
+    "kernels_per_step": 299,
+    "top": [
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.096448799999999
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9570548000000002
+     },
+     {
+      "op": "Im2d2Col_v2",
+      "calls": 128,
+      "device_ms": 0.4060238000000044
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 3,
+      "device_ms": 0.12845299999999993
+     },
+     {
+      "op": "void at::native::vectorized_gather_kernel<16, long>(char*, c",
+      "calls": 1,
+      "device_ms": 0.08696699999999973
+     },
+     {
+      "op": "Optimizer.step#Adam.step",
+      "calls": 1,
+      "device_ms": 0.05530300000000025
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 3,
+      "device_ms": 0.0450689999999987
+     },
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 3,
+      "device_ms": 0.03797299999999955
+     },
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 3,
+      "device_ms": 0.037348999999999
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f3x2_stride2",
+      "calls": 1,
+      "device_ms": 0.03047099999999922
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 1,
+      "device_ms": 0.01497500000000016
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 1,
+      "device_ms": 0.014486999999999445
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT64x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 1,
+      "device_ms": 0.01213500000000115
+     },
+     {
+      "op": "void at::native::reduce_kernel<256, 2, at::native::ReduceOp<",
+      "calls": 1,
+      "device_ms": 0.008710999999999695
+     },
+     {
+      "op": "void at::native::index_elementwise_kernel<128, 4, at::native",
+      "calls": 1,
+      "device_ms": 0.006118999999999335
+     }
+    ]
+   }
+  },
+  "adam-graph": {
+   "ms_per_step": 3.269481803290546,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 2.731879399999996,
+    "kernels_per_step": 318,
+    "top": [
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.0867612
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.8977195999999985
+     },
+     {
+      "op": "Im2d2Col_v2",
+      "calls": 128,
+      "device_ms": 0.37023959999999945
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 3,
+      "device_ms": 0.13079679999999966
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 3,
+      "device_ms": 0.03854899999999966
+     },
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 3,
+      "device_ms": 0.0326370000000006
+     },
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 3,
+      "device_ms": 0.02838099999999911
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f3x2_stride2",
+      "calls": 1,
+      "device_ms": 0.027366999999999964
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 12,
+      "device_ms": 0.017963199999998868
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 1,
+      "device_ms": 0.011991000000000725
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 1,
+      "device_ms": 0.010942799999999284
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT64x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 1,
+      "device_ms": 0.010894999999999926
+     },
+     {
+      "op": "void at::native::vectorized_gather_kernel<16, long>(char*, c",
+      "calls": 1,
+      "device_ms": 0.0075510000000001245
+     },
+     {
+      "op": "Memcpy DtoD (Device -> Device)",
+      "calls": 2,
+      "device_ms": 0.006781999999999481
+     },
+     {
+      "op": "void at::native::reduce_kernel<256, 2, at::native::ReduceOp<",
+      "calls": 1,
+      "device_ms": 0.006567000000000144
+     }
+    ]
+   }
+  },
+  "latent-reference": {
+   "ms_per_step": 74.75446299649775,
+   "steps_timed": 20,
+   "profile": {
+    "device_ms_per_step": 67.98669479999953,
+    "kernels_per_step": 1841,
+    "top": [
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x256x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0",
+      "calls": 16,
+      "device_ms": 12.375999200000013
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0",
+      "calls": 17,
+      "device_ms": 10.781223199999996
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 16,
+      "device_ms": 10.07538399999998
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 5.796164799999945
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 4.341412799999967
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT256x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 3.1313985999999945
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 16,
+      "device_ms": 2.845006399999984
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 17,
+      "device_ms": 2.168309599999935
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 258,
+      "device_ms": 1.8685810000000038
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.1087290000000196
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.98832700000006
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 33,
+      "device_ms": 0.9327907999999432
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 0.9037593999999572
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 17,
+      "device_ms": 0.8265583999999897
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 105,
+      "device_ms": 0.7956144000001197
+     }
+    ]
+   }
+  },
+  "latent-fast": {
+   "ms_per_step": 69.54262574203312,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 64.87350220000027,
+    "kernels_per_step": 1717,
+    "top": [
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x256x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0",
+      "calls": 16,
+      "device_ms": 12.639919599999999
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0",
+      "calls": 16,
+      "device_ms": 10.570616000000026
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 16,
+      "device_ms": 10.061577000000023
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 5.472843400000004
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 4.111230199999975
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT256x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 3.143614200000047
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 16,
+      "device_ms": 2.872119000000001
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 323,
+      "device_ms": 2.446299600000109
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 17,
+      "device_ms": 2.0981096000000194
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.1075373999999791
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9585113999999768
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 32,
+      "device_ms": 0.8361271999999875
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 16,
+      "device_ms": 0.8238785999999557
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 52,
+      "device_ms": 0.6942196000000161
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 32,
+      "device_ms": 0.6727196000000375
+     }
+    ]
+   }
+  },
+  "latent-fast-graph": {
+   "ms_per_step": 67.68899581860751,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 52.01822339999976,
+    "kernels_per_step": 1397,
+    "top": [
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x256x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0",
+      "calls": 12,
+      "device_ms": 10.271029200000001
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0",
+      "calls": 13,
+      "device_ms": 8.664613199999998
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 13,
+      "device_ms": 8.418163800000038
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 13,
+      "device_ms": 4.672855599999976
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 12,
+      "device_ms": 3.2477613999999972
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT256x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 12,
+      "device_ms": 2.5876653999999997
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 13,
+      "device_ms": 2.4605297999999935
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 13,
+      "device_ms": 1.683921199999991
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 261,
+      "device_ms": 1.6619693999999121
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 4,
+      "device_ms": 0.8837386000000158
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 102,
+      "device_ms": 0.7102331999999996
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 26,
+      "device_ms": 0.6775979999999595
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 13,
+      "device_ms": 0.6570101999999813
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 26,
+      "device_ms": 0.5408377999999892
+     },
+     {
+      "op": "Cijk_Ailk_Bjlk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 25,
+      "device_ms": 0.5318218000000153
+     }
+    ]
+   }
+  },
+  "latent-fast-autocast-float16": {
+   "ms_per_step": 62.58000370115041,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 57.81953740000017,
+    "kernels_per_step": 2143,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 7.6881631999999644
+     },
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 279,
+      "device_ms": 7.446564199999888
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x256x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 7.118764200000001
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT32x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 16,
+      "device_ms": 7.100097600000014
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x32_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 16,
+      "device_ms": 3.563461599999955
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.919757999999976
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF",
+      "calls": 16,
+      "device_ms": 2.819190800000068
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.6381968000000198
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 291,
+      "device_ms": 2.061596200000061
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 16,
+      "device_ms": 1.2097664000000077
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.1078013999999965
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 115,
+      "device_ms": 1.0284286000000098
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 16,
+      "device_ms": 1.0049355999999894
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9766467999999324
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 32,
+      "device_ms": 0.832566800000024
+     }
+    ]
+   }
+  },
+  "latent-fast-float16": {
+   "ms_per_step": 59.25708619877696,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 54.985031000000184,
+    "kernels_per_step": 2076,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 11.311511599999983
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x256x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 7.127243200000033
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT32x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 16,
+      "device_ms": 7.048171599999984
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x32_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 16,
+      "device_ms": 3.4510765999999977
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 3.1731983999999764
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF",
+      "calls": 16,
+      "device_ms": 3.1677504000000147
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.6658800000000427
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 291,
+      "device_ms": 1.855020000000002
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 16,
+      "device_ms": 1.2378544000000153
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.1102572000000233
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9594228000000367
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 115,
+      "device_ms": 0.9163800000000318
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 32,
+      "device_ms": 0.8964316000000278
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 16,
+      "device_ms": 0.8929191999999961
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 32,
+      "device_ms": 0.6573831999999665
+     }
+    ]
+   }
+  },
+  "latent-fast-float16-graph": {
+   "ms_per_step": 57.63149420265108,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 42.3150933999998,
+    "kernels_per_step": 1670,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 12,
+      "device_ms": 9.121371799999999
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x256x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 12,
+      "device_ms": 5.694560200000029
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT32x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 12,
+      "device_ms": 5.668319800000019
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x32_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 12,
+      "device_ms": 2.896953599999976
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 2.452745199999991
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF",
+      "calls": 12,
+      "device_ms": 2.4247857999999884
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 2.053770200000009
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 232,
+      "device_ms": 1.2339026000000088
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 12,
+      "device_ms": 0.9855144000000001
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 92,
+      "device_ms": 0.9832433999999222
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 4,
+      "device_ms": 0.8805943999999946
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 102,
+      "device_ms": 0.6931215999999594
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 25,
+      "device_ms": 0.6431177999999552
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 12,
+      "device_ms": 0.6245230000000129
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 25,
+      "device_ms": 0.5854382000000163
+     }
+    ]
+   }
+  },
+  "latent-fast-float16-compile": {
+   "ms_per_step": 48.67181397974491,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 92.98404700000003,
+    "kernels_per_step": 935,
+    "top": [
+     {
+      "op": "## Call CompiledFxGraph f42fdanxbiybbihlonjmil7tlcigdmyz7yag",
+      "calls": 1,
+      "device_ms": 27.940105799999998
+     },
+     {
+      "op": "## Call CompiledFxGraph f3m5es57pp74ualje32oedmz7isi4usu4eou",
+      "calls": 1,
+      "device_ms": 18.690460399999996
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 10.662031000000015
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x256x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 7.336483599999975
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT32x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 16,
+      "device_ms": 6.90657919999998
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x32_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 16,
+      "device_ms": 3.3929349999999814
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF",
+      "calls": 16,
+      "device_ms": 3.2644352000000354
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 3.165341200000009
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.4444381999999845
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 16,
+      "device_ms": 1.2064151999999957
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.1140973999999908
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 48,
+      "device_ms": 0.964983399999988
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9613995999999781
+     },
+     {
+      "op": "Cijk_Ailk_Bjlk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 32,
+      "device_ms": 0.7124236000000019
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 16,
+      "device_ms": 0.5039358000000066
+     }
+    ]
+   }
+  },
+  "latent-fast-float16-compile-graph": {
+   "ms_per_step": 49.66144832316786,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 35.88324060000009,
+    "kernels_per_step": 756,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 12,
+      "device_ms": 8.140591800000019
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x256x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 12,
+      "device_ms": 5.714224399999997
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT32x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 12,
+      "device_ms": 5.542256399999994
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x32_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 12,
+      "device_ms": 2.905570600000016
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT64x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF",
+      "calls": 12,
+      "device_ms": 2.4844494000000146
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 2.477465400000028
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 2.0829534000000014
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x16_SN_1LDSB0_APM1_ABV0_ACED0_A",
+      "calls": 12,
+      "device_ms": 0.9569149999999885
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 4,
+      "device_ms": 0.8862986000000033
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 38,
+      "device_ms": 0.753592400000049
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 102,
+      "device_ms": 0.6925370000000425
+     },
+     {
+      "op": "Cijk_Ailk_Bjlk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 25,
+      "device_ms": 0.4316538000000306
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 12,
+      "device_ms": 0.3293951999999925
+     },
+     {
+      "op": "triton_poi_fused__unsafe_view_gelu_11",
+      "calls": 12,
+      "device_ms": 0.25939499999998145
+     },
+     {
+      "op": "Im2d2Col_v2",
+      "calls": 102,
+      "device_ms": 0.22333739999998362
+     }
+    ]
+   }
+  },
+  "adam+tunableop": {
+   "ms_per_step": 3.491261461749673,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 3.134379399999993,
+    "kernels_per_step": 299,
+    "top": [
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.1011932
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 1.000439399999995
+     },
+     {
+      "op": "Im2d2Col_v2",
+      "calls": 128,
+      "device_ms": 0.47198380000000106
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 3,
+      "device_ms": 0.23134900000000078
+     },
+     {
+      "op": "Optimizer.step#Adam.step",
+      "calls": 1,
+      "device_ms": 0.05567899999999899
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 3,
+      "device_ms": 0.044765000000000645
+     },
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 3,
+      "device_ms": 0.03874899999999948
+     },
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 3,
+      "device_ms": 0.038692999999999735
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f3x2_stride2",
+      "calls": 1,
+      "device_ms": 0.029334999999999455
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 1,
+      "device_ms": 0.015478999999999474
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 1,
+      "device_ms": 0.014991000000000485
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT64x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 1,
+      "device_ms": 0.01219899999999975
+     },
+     {
+      "op": "void at::native::vectorized_gather_kernel<16, long>(char*, c",
+      "calls": 1,
+      "device_ms": 0.009199000000000023
+     },
+     {
+      "op": "void at::native::reduce_kernel<256, 2, at::native::ReduceOp<",
+      "calls": 1,
+      "device_ms": 0.008919000000000232
+     },
+     {
+      "op": "void at::native::index_elementwise_kernel<128, 4, at::native",
+      "calls": 1,
+      "device_ms": 0.005894999999999686
+     }
+    ]
+   }
+  },
+  "adam-graph+tunableop": {
+   "ms_per_step": 3.3595693204551935,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 2.7263390000000003,
+    "kernels_per_step": 324,
+    "top": [
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.0851458
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.8643518000000021
+     },
+     {
+      "op": "Im2d2Col_v2",
+      "calls": 128,
+      "device_ms": 0.33055179999999806
+     },
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 3,
+      "device_ms": 0.11262079999999967
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 16,
+      "device_ms": 0.09387999999999756
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 3,
+      "device_ms": 0.040652999999999426
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 3,
+      "device_ms": 0.03854900000000057
+     },
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 3,
+      "device_ms": 0.028221000000000336
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f3x2_stride2",
+      "calls": 1,
+      "device_ms": 0.027159000000000644
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 1,
+      "device_ms": 0.011983000000000778
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 1,
+      "device_ms": 0.010942799999999647
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT64x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 1,
+      "device_ms": 0.010719000000000062
+     },
+     {
+      "op": "void at::native::vectorized_gather_kernel<16, long>(char*, c",
+      "calls": 1,
+      "device_ms": 0.007143000000000047
+     },
+     {
+      "op": "Memcpy DtoD (Device -> Device)",
+      "calls": 2,
+      "device_ms": 0.006718000000000427
+     },
+     {
+      "op": "void at::native::reduce_kernel<256, 2, at::native::ReduceOp<",
+      "calls": 1,
+      "device_ms": 0.006710999999999842
+     }
+    ]
+   }
+  },
+  "latent-reference+tunableop": {
+   "ms_per_step": 55.5500358925201,
+   "steps_timed": 20,
+   "profile": {
+    "device_ms_per_step": 48.64148839999977,
+    "kernels_per_step": 1905,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 6.370973599999969
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 6.288270399999999
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 4.620110999999996
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 4.3381347999999935
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x128x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 3.6751272000000115
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT256x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 3.1041750000000015
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 2.034271200000002
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 258,
+      "device_ms": 1.9537088000000242
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT256x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 1.2389912000000143
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.207561399999987
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 17,
+      "device_ms": 0.9763586000000066
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9626478000000818
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 0.9109589999999776
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 33,
+      "device_ms": 0.848886799999956
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 105,
+      "device_ms": 0.7601989999999192
+     }
+    ]
+   }
+  },
+  "latent-fast+tunableop": {
+   "ms_per_step": 50.83741909824312,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 46.477963800000076,
+    "kernels_per_step": 1781,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 7.087214400000013
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 5.647094399999989
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 4.702174400000061
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 4.4850310000000455
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x128x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 3.9022221999999886
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT256x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 3.122214800000005
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 16,
+      "device_ms": 2.0140953999999995
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 323,
+      "device_ms": 1.9897561999999738
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT256x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 16,
+      "device_ms": 1.1768152000000052
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.1157453999999896
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 16,
+      "device_ms": 0.9369918000000153
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9353597999999946
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 32,
+      "device_ms": 0.9207033999999504
+     },
+     {
+      "op": "Cijk_Ailk_Bjlk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 32,
+      "device_ms": 0.7984958000000173
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 32,
+      "device_ms": 0.6767995999999723
+     }
+    ]
+   }
+  },
+  "latent-fast-graph+tunableop": {
+   "ms_per_step": 49.06164727639407,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 35.75137759999981,
+    "kernels_per_step": 1434,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 12,
+      "device_ms": 5.445488600000013
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 12,
+      "device_ms": 4.479593400000001
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 12,
+      "device_ms": 3.6776261999999926
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT128x64x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 12,
+      "device_ms": 3.4492186000000027
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x128x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 12,
+      "device_ms": 3.0998021999999823
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT256x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 12,
+      "device_ms": 2.5067063999999917
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0E",
+      "calls": 12,
+      "device_ms": 1.6092427999999976
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 258,
+      "device_ms": 1.4363813999999828
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT256x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 12,
+      "device_ms": 0.9378106000000102
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 4,
+      "device_ms": 0.8913151999999915
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 25,
+      "device_ms": 0.7353659999999957
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 102,
+      "device_ms": 0.708809600000023
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 12,
+      "device_ms": 0.67321120000001
+     },
+     {
+      "op": "Cijk_S",
+      "calls": 64,
+      "device_ms": 0.5382559999999853
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 25,
+      "device_ms": 0.5301981999999809
+     }
+    ]
+   }
+  },
+  "latent-fast-autocast-float16+tunableop": {
+   "ms_per_step": 46.665551541373134,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 41.65804160000019,
+    "kernels_per_step": 2207,
+    "top": [
+     {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native",
+      "calls": 279,
+      "device_ms": 7.1481430000000525
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 3.797726799999988
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 2.8178311999999934
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.720318400000011
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.5148067999999784
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 2.2643432000000177
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.187047000000036
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 291,
+      "device_ms": 1.9415726000000642
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 1.339990999999992
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.1079695999999886
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 1.0382954000000113
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 16,
+      "device_ms": 1.029999399999991
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 32,
+      "device_ms": 1.0077596000000206
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9905756000000082
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 115,
+      "device_ms": 0.8602043999999806
+     }
+    ]
+   }
+  },
+  "latent-fast-float16+tunableop": {
+   "ms_per_step": 40.265879239887,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 35.52217439999964,
+    "kernels_per_step": 2140,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 4.665006200000013
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 2.973231599999993
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.720679400000004
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.4593184000000106
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 2.278950599999999
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 291,
+      "device_ms": 2.143075799999929
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.005054599999997
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 1.3179832000000093
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.1082977999999952
+     },
+     {
+      "op": "Cijk_H_PostGSU4_VW2",
+      "calls": 64,
+      "device_ms": 0.9849598000000442
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9550717999999339
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 0.907743799999998
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 32,
+      "device_ms": 0.8210798000000243
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 16,
+      "device_ms": 0.817087799999977
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 115,
+      "device_ms": 0.7922368000000275
+     }
+    ]
+   }
+  },
+  "latent-fast-float16-graph+tunableop": {
+   "ms_per_step": 38.41364976018667,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 26.85298700000002,
+    "kernels_per_step": 1721,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 3.6445459999999947
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 12,
+      "device_ms": 2.4578577999999984
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 2.1232098000000157
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 1.9791142000000064
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 12,
+      "device_ms": 1.9010980000000046
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 1.58792279999999
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 232,
+      "device_ms": 1.3448390000000074
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 1.026530200000005
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 4,
+      "device_ms": 0.8816988000000062
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 25,
+      "device_ms": 0.7330934000000047
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 102,
+      "device_ms": 0.7284094000000237
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 0.7210191999999973
+     },
+     {
+      "op": "void at::native::elementwise_kernel_manual_unroll<128, 4, at",
+      "calls": 92,
+      "device_ms": 0.6362517999999857
+     },
+     {
+      "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<",
+      "calls": 12,
+      "device_ms": 0.6355150000000032
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 25,
+      "device_ms": 0.5796540000000059
+     }
+    ]
+   }
+  },
+  "latent-fast-float16-compile+tunableop": {
+   "ms_per_step": 30.528434263542295,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 55.30231400000007,
+    "kernels_per_step": 999,
+    "top": [
+     {
+      "op": "## Call CompiledFxGraph f42fdanxbiybbihlonjmil7tlcigdmyz7yag",
+      "calls": 1,
+      "device_ms": 14.996890799999997
+     },
+     {
+      "op": "## Call CompiledFxGraph f3m5es57pp74ualje32oedmz7isi4usu4eou",
+      "calls": 1,
+      "device_ms": 12.903719599999999
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 4.391246000000001
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 2.883494999999996
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.723767199999994
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.4414231999999947
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 16,
+      "device_ms": 2.270662799999995
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 2.0144470000000254
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 1.3009833999999778
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 6,
+      "device_ms": 1.105921799999989
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 48,
+      "device_ms": 1.0455357999999693
+     },
+     {
+      "op": "Cijk_H_PostGSU4_VW2",
+      "calls": 64,
+      "device_ms": 1.0379356000000342
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 128,
+      "device_ms": 0.9705112000000131
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 16,
+      "device_ms": 0.9087195999999785
+     },
+     {
+      "op": "Cijk_Ailk_Bjlk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 32,
+      "device_ms": 0.6370874000000099
+     }
+    ]
+   }
+  },
+  "latent-fast-float16-compile-graph+tunableop": {
+   "ms_per_step": 29.47101178113371,
+   "steps_timed": 50,
+   "profile": {
+    "device_ms_per_step": 21.31900059999998,
+    "kernels_per_step": 807,
+    "top": [
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 3.4255788000000025
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 12,
+      "device_ms": 2.5041141999999987
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 2.119746400000003
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 2.0411948000000173
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_1LDSB0_APM1_ABV0_ACED0",
+      "calls": 12,
+      "device_ms": 1.7536740000000013
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 1.602963200000002
+     },
+     {
+      "op": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 1.1261065999999933
+     },
+     {
+      "op": "miopenSp3AsmConv_v30_3_1_gfx10_fp32_f2x3_stride1",
+      "calls": 4,
+      "device_ms": 0.8818749999999967
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 38,
+      "device_ms": 0.8342812000000093
+     },
+     {
+      "op": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_1LDSB0_APM1_ABV0_ACED0_",
+      "calls": 12,
+      "device_ms": 0.7137067999999949
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 102,
+      "device_ms": 0.6860332000000053
+     },
+     {
+      "op": "Cijk_Ailk_Bjlk_SB_MT32x16x16_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM",
+      "calls": 25,
+      "device_ms": 0.5091898000000125
+     },
+     {
+      "op": "Cijk_H_PostGSU4_VW2",
+      "calls": 51,
+      "device_ms": 0.4431481999999904
+     },
+     {
+      "op": "Cijk_Alik_Bljk_SB_MT32x16x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1",
+      "calls": 12,
+      "device_ms": 0.3380272000000092
+     },
+     {
+      "op": "Im2d2Col_v2",
+      "calls": 102,
+      "device_ms": 0.31321759999996646
+     }
+    ]
+   }
+  }
+ }
+}

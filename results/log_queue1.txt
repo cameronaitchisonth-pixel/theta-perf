@@ -1,0 +1,29 @@
+== compile without tunableop
+latent-fast-float16-compile          16.50 ms/step     4.75x adam
+latent-fast-float16-compile-graph     17.51 ms/step     5.04x adam
+== tune 1B GEMMs
+float32   per layer (fwd + input-grad): 1.894 ms
+float16   per layer (fwd + input-grad): 1.253 ms
+== 1B default
+adam                                  3.47 ms/step     1.00x adam
+adam-graph                            3.27 ms/step     0.94x adam
+latent-reference                     74.75 ms/step    21.54x adam
+latent-fast                          69.54 ms/step    20.04x adam
+latent-fast-graph                    67.69 ms/step    19.50x adam
+latent-fast-autocast-float16         62.58 ms/step    18.03x adam
+latent-fast-float16                  59.26 ms/step    17.07x adam
+latent-fast-float16-graph            57.63 ms/step    16.60x adam
+latent-fast-float16-compile          48.67 ms/step    14.02x adam
+latent-fast-float16-compile-graph     49.66 ms/step    14.31x adam
+== 1B tunableop
+adam+tunableop                        3.49 ms/step     1.01x adam
+adam-graph+tunableop                  3.36 ms/step     0.97x adam
+latent-reference+tunableop           55.55 ms/step    16.01x adam
+latent-fast+tunableop                50.84 ms/step    14.65x adam
+latent-fast-graph+tunableop          49.06 ms/step    14.14x adam
+latent-fast-autocast-float16+tunableop     46.67 ms/step    13.45x adam
+latent-fast-float16+tunableop        40.27 ms/step    11.60x adam
+latent-fast-float16-graph+tunableop     38.41 ms/step    11.07x adam
+latent-fast-float16-compile+tunableop     30.53 ms/step     8.80x adam
+latent-fast-float16-compile-graph+tunableop     29.47 ms/step     8.49x adam
+== done

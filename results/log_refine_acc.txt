@@ -1,0 +1,9 @@
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 25919.30it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+50 windows of 2048 tokens
+original 85.1%  decoded 39.6%
+reference           462.8 ms/step  total   121.3 s  err 0.2457  acc 58.8%  peak 6.1 GB
+fast-float16        379.2 ms/step  total    99.4 s  err 0.2459  acc 59.0%  peak 5.1 GB
+-> /home/cameron/Projects/theta-perf/results/refine_amd-radeon-graphics_theta-200M_w2.json
