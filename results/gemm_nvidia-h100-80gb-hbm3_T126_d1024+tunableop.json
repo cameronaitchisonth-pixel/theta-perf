@@ -1,0 +1,70 @@
+{
+ "device": "NVIDIA H100 80GB HBM3 (CUDA 13.0)",
+ "torch": "2.9.1+cu130",
+ "rows": [
+  {
+   "dtype": "bfloat16",
+   "linear": "c_attn",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x3072",
+   "us": 11.92776020616293,
+   "tflops": 66.46037833577586
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "c_attn",
+   "gemm": "bwd  dY@W",
+   "shape": "126x3072x1024",
+   "us": 12.057870626449585,
+   "tflops": 65.74323780362334
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "attn.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x1024",
+   "us": 12.510920641943812,
+   "tflops": 21.120839909583587
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "attn.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x1024",
+   "us": 10.981634259223938,
+   "tflops": 24.062097294676583
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_fc",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x4096",
+   "us": 11.565665481612086,
+   "tflops": 91.3881358301809
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_fc",
+   "gemm": "bwd  dY@W",
+   "shape": "126x4096x1024",
+   "us": 10.869025718420744,
+   "tflops": 97.24557061344184
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x4096x1024",
+   "us": 11.895329225808382,
+   "tflops": 88.85543123151102
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x4096",
+   "us": 10.596680222079158,
+   "tflops": 99.74488102393777
+  }
+ ]
+}

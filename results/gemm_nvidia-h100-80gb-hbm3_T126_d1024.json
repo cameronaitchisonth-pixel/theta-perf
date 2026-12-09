@@ -1,0 +1,198 @@
+{
+ "device": "NVIDIA H100 80GB HBM3 (CUDA 13.0)",
+ "torch": "2.9.1+cu130",
+ "rows": [
+  {
+   "dtype": "float32",
+   "linear": "c_attn",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x3072",
+   "us": 29.01996485888958,
+   "tflops": 27.316485731621
+  },
+  {
+   "dtype": "float32",
+   "linear": "c_attn",
+   "gemm": "bwd  dY@W",
+   "shape": "126x3072x1024",
+   "us": 30.24413948878646,
+   "tflops": 26.210812058115128
+  },
+  {
+   "dtype": "float32",
+   "linear": "attn.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x1024",
+   "us": 15.875870594754815,
+   "tflops": 16.64419915889853
+  },
+  {
+   "dtype": "float32",
+   "linear": "attn.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x1024",
+   "us": 13.954800087958574,
+   "tflops": 18.935502503400993
+  },
+  {
+   "dtype": "float32",
+   "linear": "mlp.c_fc",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x4096",
+   "us": 34.90626462735236,
+   "tflops": 30.280083511765056
+  },
+  {
+   "dtype": "float32",
+   "linear": "mlp.c_fc",
+   "gemm": "bwd  dY@W",
+   "shape": "126x4096x1024",
+   "us": 34.685564460232854,
+   "tflops": 30.472752121759886
+  },
+  {
+   "dtype": "float32",
+   "linear": "mlp.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x4096x1024",
+   "us": 39.54743500798941,
+   "tflops": 26.726502181152107
+  },
+  {
+   "dtype": "float32",
+   "linear": "mlp.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x4096",
+   "us": 34.67657486908138,
+   "tflops": 30.48065190955234
+  },
+  {
+   "dtype": "float16",
+   "linear": "c_attn",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x3072",
+   "us": 10.869915131479502,
+   "tflops": 72.92821024004651
+  },
+  {
+   "dtype": "float16",
+   "linear": "c_attn",
+   "gemm": "bwd  dY@W",
+   "shape": "126x3072x1024",
+   "us": 10.241910349577665,
+   "tflops": 77.39996045100011
+  },
+  {
+   "dtype": "float16",
+   "linear": "attn.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x1024",
+   "us": 10.768660577014089,
+   "tflops": 24.537977598070814
+  },
+  {
+   "dtype": "float16",
+   "linear": "attn.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x1024",
+   "us": 9.578184690326452,
+   "tflops": 27.587811317406736
+  },
+  {
+   "dtype": "float16",
+   "linear": "mlp.c_fc",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x4096",
+   "us": 10.774519760161638,
+   "tflops": 98.09853538977069
+  },
+  {
+   "dtype": "float16",
+   "linear": "mlp.c_fc",
+   "gemm": "bwd  dY@W",
+   "shape": "126x4096x1024",
+   "us": 9.586149826645851,
+   "tflops": 110.2595543689543
+  },
+  {
+   "dtype": "float16",
+   "linear": "mlp.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x4096x1024",
+   "us": 10.972204618155956,
+   "tflops": 96.33110617086166
+  },
+  {
+   "dtype": "float16",
+   "linear": "mlp.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x4096",
+   "us": 9.579295292496681,
+   "tflops": 110.3384513919207
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "c_attn",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x3072",
+   "us": 10.64168056473136,
+   "tflops": 74.4923183117564
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "c_attn",
+   "gemm": "bwd  dY@W",
+   "shape": "126x3072x1024",
+   "us": 10.125614935532212,
+   "tflops": 78.28891983816425
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "attn.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x1024",
+   "us": 10.68897545337677,
+   "tflops": 24.720905493007113
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "attn.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x1024",
+   "us": 9.579355828464031,
+   "tflops": 27.584438529241776
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_fc",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x1024x4096",
+   "us": 10.789500083774328,
+   "tflops": 97.96233373124531
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_fc",
+   "gemm": "bwd  dY@W",
+   "shape": "126x4096x1024",
+   "us": 9.641475044190884,
+   "tflops": 109.62685721380726
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_proj",
+   "gemm": "fwd  X@W^T",
+   "shape": "126x4096x1024",
+   "us": 10.742604499682784,
+   "tflops": 98.38997684697513
+  },
+  {
+   "dtype": "bfloat16",
+   "linear": "mlp.c_proj",
+   "gemm": "bwd  dY@W",
+   "shape": "126x1024x4096",
+   "us": 9.955710265785456,
+   "tflops": 106.16667016038467
+  }
+ ]
+}

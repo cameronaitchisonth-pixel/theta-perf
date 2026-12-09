@@ -104,8 +104,15 @@ def test_index_is_the_detokenizer_bitwise(pipe):
 
 
 @pytest.mark.parametrize("dtype", ["float16", "bfloat16"])
-def test_half_decoder_matches_autocast(pipe, dtype):
-    """compute_dtype reproduces torch.autocast numerics (weights cast once instead of every call)."""
+def test_half_decoder_as_accurate_as_autocast(pipe, dtype):
+    """compute_dtype (weights cast once instead of every call) is no less accurate than torch.autocast, both
+    measured against the fp32 decoder, for the output and for the gradient with respect to the latents.
+
+    The two half-precision paths round differently (autocast also runs the position `mix` and the AdaLN heads in
+    half precision; the cached versions here are fp32), so comparing them with each other mostly measures
+    autocast's own error. In bf16 on an H100 they differ by 2.0% of max|out|, while against fp32 autocast is off by
+    1.8% (mean 0.33%) and this path by 0.8% (mean 0.10%).
+    """
     dt = getattr(torch, dtype)
     state_dict = _cnn()
     windows = _windows(pipe, state_dict, True)
@@ -116,21 +123,34 @@ def test_half_decoder_matches_autocast(pipe, dtype):
     with torch.no_grad():
         z = torch.stack(model.encode([w.tokens for w in windows], [w.pos for w in windows],
                                      signals=[w.signals for w in windows])).to(DEVICE)
-    z_ref = z.clone().requires_grad_()
-    with torch.autocast(DEVICE, dtype=dt):
-        ref = ae.decoder(z_ref, pos, ae._conditions("decoder", ae._prepare_signals(sig, "decoder", 1)))
-    g = torch.randn_like(ref.float())
-    (ref.float() * g).sum().backward()
-    dec = LatentDecoder(model, windows, state_dict, pipe.tokenizer, DEVICE, compute_dtype=dt)
-    z_h = z.clone().requires_grad_()
-    out = dec.tokens(z_h)
-    assert out.dtype == ref.dtype == dt
-    # autocast also runs the position `mix` and the AdaLN heads in half precision; the cached versions here are
-    # fp32, so the two differ by a few half-precision ulps
-    tol = 2e-2 if dt == torch.bfloat16 else 5e-3
-    assert (out.float() - ref.float()).abs().max().item() <= tol * ref.float().abs().max().item()
-    (out.float() * g).sum().backward()
-    assert (z_h.grad - z_ref.grad).abs().max().item() <= 5 * tol * z_ref.grad.abs().max().item()
+
+    def run(mode):
+        zz = z.clone().requires_grad_()
+        if mode == "fp32":
+            out = ae.decoder(zz, pos, ae._conditions("decoder", ae._prepare_signals(sig, "decoder", 1)))
+        elif mode == "autocast":
+            with torch.autocast(DEVICE, dtype=dt):
+                out = ae.decoder(zz, pos, ae._conditions("decoder", ae._prepare_signals(sig, "decoder", 1)))
+        else:
+            out = LatentDecoder(model, windows, state_dict, pipe.tokenizer, DEVICE, compute_dtype=dt).tokens(zz)
+        assert out.dtype == (torch.float32 if mode == "fp32" else dt)
+        return out.float(), zz
+
+    ref, z_ref = run("fp32")
+    g = torch.randn_like(ref)
+    (ref * g).sum().backward()
+    err = {}
+    for mode in ("autocast", "compute_dtype"):
+        out, zz = run(mode)
+        (out * g).sum().backward()
+        e, eg = (out - ref).abs(), (zz.grad - z_ref.grad).abs()
+        err[mode] = {"out_mean": e.mean().item(), "out_max": e.max().item(),
+                     "grad_mean": eg.mean().item(), "grad_max": eg.max().item()}
+    a, c = err["autocast"], err["compute_dtype"]
+    # mean errors no worse than autocast's (with a margin for run-to-run kernel differences); the maxima are single
+    # elements, so allow 1.5x (H100, bf16: gradient max 5.2% here against autocast's 4.6%)
+    assert c["out_mean"] <= 1.25 * a["out_mean"] and c["grad_mean"] <= 1.25 * a["grad_mean"], err
+    assert c["out_max"] <= 1.5 * a["out_max"] and c["grad_max"] <= 1.5 * a["grad_max"], err
 
 
 def test_compiled_half_decoder_matches_eager(pipe):

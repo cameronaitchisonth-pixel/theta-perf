@@ -1,0 +1,41 @@
+{
+ "device": "NVIDIA H100 80GB HBM3 (CUDA 13.0)",
+ "torch": "2.9.1+cu130",
+ "theta_commit": "7953fb4206bb00522661e397c56a4da22c9bd74d",
+ "backbone": "theta-200M",
+ "windows": 50,
+ "windows_per_batch": 8,
+ "steps": 10,
+ "variants": {
+  "reference": {
+   "s_per_step_median": 0.28044337895698845,
+   "total_s": 18.553518920205534,
+   "mean_rel_error": 0.24566642940044403,
+   "peak_mem_gb": 11.636112689971924,
+   "acc": 58.73
+  },
+  "fast": {
+   "s_per_step_median": 0.25558892311528325,
+   "total_s": 16.745546609163284,
+   "mean_rel_error": 0.2456665188074112,
+   "peak_mem_gb": 7.719305515289307,
+   "acc": 58.73
+  },
+  "fast-autocast-bfloat16": {
+   "s_per_step_median": 0.052402612986043096,
+   "total_s": 3.619718983070925,
+   "mean_rel_error": 0.24560090899467468,
+   "peak_mem_gb": 6.151197910308838,
+   "acc": 58.7
+  },
+  "fast-bfloat16": {
+   "s_per_step_median": 0.052066072821617126,
+   "total_s": 3.535245451843366,
+   "mean_rel_error": 0.24558959901332855,
+   "peak_mem_gb": 6.158400535583496,
+   "acc": 58.74
+  }
+ },
+ "original_acc": 85.12,
+ "decoded_baseline_acc": 39.64
+}

@@ -1,175 +1,204 @@
-# theta-perf: cheaper latent steps for Theta
+# theta-perf: Theta's latent-optimisation step, 12.5× faster on an H100
 
 [Theta](https://weightspacelabs.ai/theta/) (Weight Space Labs, 2026-12-08) can train a network by running Adam on
-its latents instead of its weights. On their CIFAR-10 CNN that takes fewer steps than Adam on the weights, but
-the write-up notes that a latent step costs "4–6× an Adam step with Theta-200M, 10–15× with the 1B, and about
-40× with the 3B", and that the comparison counts steps, not time. This repo measures the step in wall-clock
-time, finds where it goes, and makes it cheaper without changing what is computed.
+its latents instead of its weights, and on the CIFAR-10 CNN that takes 2.8× fewer steps than Adam on the weights.
+The write-up compares steps, not time ("Steps, not time: a latent step costs 4–6× an Adam step with Theta-200M,
+10–15× with the 1B, and about 40× with the 3B"). This repo measures the step in wall-clock time, finds where the
+time goes, and makes it cheaper without changing what is computed. Theta's code is used unmodified; everything
+here is in `theta_perf/`.
 
 ## Summary
 
-- **Theta's notebook path costs about what they report.** A latent step costs 6.7× an Adam step with
-  Theta-200M and 21.5× with the 1B here, against the 4–6× and 10–15× Theta reports on H100. To reach 66% test accuracy, latent
-  optimisation takes 2.6× fewer steps than Adam on the weights, but 2.6× *more* wall time (median over 5 seeds).
-- **The same computation is 2.1× (200M) and 2.5× (1B) cheaper per step.** The main changes are
-  detokenising on the device instead of through the CPU, caching the conditioning, keeping fp16 weights instead
-  of autocasting frozen weights every step, `torch.compile`, TunableOp GEMMs and whole-step graph capture.
-  Step counts are unchanged: medians of 3,130 steps for Theta's path and 3,130 for the optimised one.
-- **Not yet faster than Adam on this card.** The median time to 66% drops from 73.5 s to 34.6 s, against 28.0 s
-  for Adam. With 2.6× fewer steps, break-even needs a latent step under 2.6× an Adam step; it is 3.2× here.
-  On an H100 the balance should be different, and I have not measured it there.
+On one H100 SXM, Theta-200M, the notebook's experiments (`notebooks/train.ipynb`, `notebooks/refine.ipynb`):
 
-Measured 2026-12-09 on an AMD Radeon RX 6700 XT (RDNA2, gfx1031 run as gfx1030, 12 GB, ROCm 6.4,
-torch 2.9.1), Theta at commit `7953fb4`. **This is not Theta's hardware** (8× H100); see
-[What carries over to an H100](#what-carries-over-to-an-h100). Every script runs unchanged on CUDA.
+| | Theta's notebook path | this repo | |
+|---|---:|---:|---:|
+| latent-optimisation step, Theta-200M | 17.69 ms | **1.41 ms** | 12.5× |
+| latent-optimisation step, Theta-1B | 21.84 ms | **2.74 ms** | 8.0× |
+| time to 66% CIFAR-10 accuracy (median of 5 seeds) | 43.6 s | **4.2 s** | 10.4× |
+| steps to 66% (median of 5 seeds) | 2,810 | 2,970 | unchanged |
+| refinement step (8 windows per batch, as in the notebook) | 280 ms | **52 ms** | 5.4× |
+| ViT top-1 after refinement | 58.7% | 58.7% | identical |
 
-## Results
+- **Most of the notebook's step is host work.** Of its 17.7 ms, 4.3 ms is GPU time. The rest is the round trip
+  through the CPU to turn tokens into weights, recomputing conditioning that never changes, and launching
+  ~820 kernels one at a time. The optimised step is 1.3 ms of GPU time in 1.41 ms.
+- **In wall time, latent optimisation now beats plain Adam on the weights** (4.2 s against 11.4 s) and is within
+  1.2× of Adam captured as a CUDA graph (3.5 s). With the notebook path it takes 12× as long as the latter.
+- **Same computation.** Equivalence tests against Theta's decoder pass on the H100, an RTX PRO 2000 Blackwell
+  laptop GPU and an RX 6700 XT. The notebook path's median of 2,810 steps matches the 2,822 Theta reports for
+  this experiment, and the optimised paths' step counts are within the notebook path's own run-to-run variation.
 
-### One training step of the notebook's latent-optimisation experiment
+Measured 2026-12-09 on an NVIDIA H100 80GB HBM3 (SXM, 700 W limit, driver 595.112.07) rented on Runpod,
+torch 2.9.1+cu130, bf16, 17 vCPUs of a 2× Xeon Platinum 8468 host, Theta at commit `7953fb4`. The GPU held its
+1,980 MHz clock throughout (`results/gpu_nvidia-h100-80gb-hbm3.csv`); machine details in
+`results/machine_nvidia-h100-80gb-hbm3.txt`, full log in `results/log_pod_nvidia-h100-80gb-hbm3.txt`.
+The same scripts also ran on two smaller GPUs: see [Other GPUs](#other-gpus).
 
-`bench_step.py`: `notebooks/train.ipynb`'s SmallCNN, batch 128, one window of 126 weight tokens.
-Steps run back to back with one synchronise at the end, evaluation excluded.
+## Results on the H100
 
-| step | Theta-200M ms | × Adam | Theta-1B ms | × Adam |
-|---|---:|---:|---:|---:|
-| Adam on the weights | 3.47 | 1.00 | 3.47 | 1.00 |
-| latent, Theta's notebook path | 23.28 | 6.71 | 74.75 | 21.5 |
-| + device-side decode (fp32) | 20.02 | 5.77 | 69.54 | 20.0 |
-| + fp16 decoder, weights cast once | 20.48 | 5.90 | 59.26 | 17.1 |
-| + `torch.compile` | 16.50 | 4.75 | 48.67 | 14.0 |
-| + TunableOp GEMMs | 11.30 | 3.25 | 30.53 | 8.80 |
-| + whole step as one HIP graph | **10.98** | **3.16** | **29.47** | **8.49** |
+### One latent-optimisation step
 
-Each row adds to the one above. Same order with fp32 kept: device-side decode + TunableOp + graph is
-16.45 ms (200M). Full grid, including autocast and the unstacked variants: `results/step_*.json`.
+`bench_step.py`: the notebook's SmallCNN, batch 128, one window of 126 weight tokens, steps run back to back
+with one synchronise at the end, evaluation excluded. GPU ms and kernels per step from the PyTorch profiler.
 
-The notebook path measures 6.7× an Adam step here, close to the 4–6× Theta reports for the 200M on H100.
-The optimised step is 2.1× (200M) and 2.5× (1B) faster. fp16 on its own does not help on this card:
-rocBLAS's default fp16 kernels at 126 tokens are no faster than fp32 until TunableOp picks better ones.
+| step | Theta-200M ms | × Adam | GPU ms | kernels | Theta-1B ms | × Adam |
+|---|---:|---:|---:|---:|---:|---:|
+| Adam on the weights | 1.22 | 1.00 | | | 1.22 | 1.00 |
+| Adam on the weights, CUDA graph | 0.41 | 0.34 | 0.38 | 90 | 0.41 | 0.33 |
+| latent, Theta's notebook path | 17.69 | 14.5 | 4.26 | 819 | 21.84 | 17.8 |
+| latent, device-side decode, fp32 | 11.69 | 9.55 | 3.89 | 741 | 15.76 | 12.9 |
+| … + whole step as one CUDA graph | 3.93 | 3.21 | 3.71 | 752 | 10.31 | 8.42 |
+| latent, device-side, bf16 weights cast once | 13.04 | 10.7 | 2.43 | 777 | 17.47 | 14.3 |
+| … + CUDA graph | 2.46 | 2.01 | 2.20 | 788 | 4.86 | 3.97 |
+| … + `torch.compile` + CUDA graph | **1.41** | **1.15** | **1.30** | 349 | **2.74** | **2.24** |
+
+Also measured: bf16 under `torch.autocast` instead of weights cast once, 13.38 / 18.37 ms; `torch.compile`
+without the graph, 7.27 / 8.39 ms; TunableOp GEMM selection, no change (2.44 and 1.41 ms).
+All variants: `results/step_nvidia-h100-80gb-hbm3_*.json`.
+
+Graph capture is the biggest single change here: the H100 finishes the decoder's GEMMs faster than the host can
+launch them. Theta's write-up does not say how its 4–6× and 10–15× per-step figures were measured; on this
+machine the notebook path costs 14.5× a plain PyTorch Adam step (200M) and 17.8× (1B).
 
 ### Run to the 66% target
 
-`run_lopt_queue.sh`: the notebook's experiment end to end on real CIFAR-10 (latent lr 0.03, shell constraint for
-the first 1,500 steps, Adam lr 0.003, test accuracy every 10 steps, 10,000-step cap), Theta-200M,
-seeds 2001–2005.
+`run_lopt.py`: the notebook's experiment end to end on CIFAR-10 (latent lr 0.03, shell constraint for the first
+1,500 steps, Adam lr 0.003, batch 128, test accuracy every 10 steps, 10,000-step cap), Theta-200M, seeds
+2001–2005.
 
 | run | steps to 66%: median (per seed) | training s: median (per seed) | ms/step | eval s |
 |---|---:|---:|---:|---:|
-| Adam on the weights | 8,150 (7,180, ≥10,000, 8,240, 8,150, 6,870) | 28.0 (24.9, ≥34.3, 28.3, 28.0, 23.6) | 3.43 | 9.3 |
-| latent, Theta's notebook path | 3,130 (2,860, 3,290, 3,820, 3,130, 2,840) | 73.5 (67.1, 77.0, 89.7, 73.5, 66.7) | 23.5 | 22.8 |
-| latent, device-side fp32 | 3,120 (3,300, 3,120, 2,930, 3,170, 2,690) | 62.6 (66.2, 62.6, 58.8, 63.6, 54.0) | 20.1 | 6.5 |
-| latent, all optimisations | 3,130 (3,360, 3,120, 3,310, 3,130, 2,670) | **34.6** (37.1, 34.4, 36.5, 34.6, 29.5) | 11.0 | 4.8 |
+| Adam on the weights | 8,330 (8,330, 9,290, 8,570, 7,570, 6,680) | 11.4 (11.4, 12.0, 11.5, 10.0, 8.6) | 1.32 | 3.2 |
+| Adam on the weights, CUDA graph | 8,280 (8,280, ≥10,000, ≥10,000, 7,450, 7,010) | 3.5 (3.5, ≥4.2, ≥4.2, 3.1, 2.9) | 0.42 | 3.1 |
+| latent, Theta's notebook path | 2,810 (2,790, 2,810, 3,100, 3,170, 2,400) | 43.6 (42.2, 43.6, 48.2, 47.5, 36.5) | 15.2 | 10.4 |
+| latent, device-side fp32 | 2,710 (2,710, 2,560, 3,590, 3,510, 2,690) | 27.6 (26.5, 27.0, 37.2, 35.9, 27.6) | 10.3 | 1.9 |
+| latent, bf16 + compile + CUDA graph | 2,970 (2,970, 2,560, 3,680, 3,250, 2,400) | **4.2** (4.2, 3.5, 5.2, 4.6, 3.4) | 1.41 | 1.7 |
 
-- Latent optimisation needs 2.6× fewer steps than Adam here. Theta reports 2.8× with the shell constraint
-  (median of 10 seeds).
-- In wall time the optimised path is 1.24× slower than Adam (median). It wins only on seed 2002, where Adam
-  does not reach 66% within the cap.
-- **The optimisations do not change convergence.** Per-seed step counts differ by up to ±15% between
-  implementations. Theta's own path differs by as much between two identical runs (seed 2001: 2,860 then
-  3,240 steps; seed 2003: 3,820 then 3,270), while Adam on the weights repeats exactly. Theta's path is not
-  bitwise deterministic on this GPU; I did not isolate which kernel is responsible. A repeat of the
-  optimised path on seed 2001 gave 3,300 steps (first run 3,360). Repeats: `results/log_lopt_rerun.txt`.
-- Evaluation is not in the training column. The notebook decodes the latents once per 2,000-image test
-  chunk, five times per evaluation. Decoding once per evaluation cuts it from 22.8 s to 4.8 s.
-- The Adam rows use no TunableOp; enabling it does not change the Adam step (3.47 vs 3.49 ms). Inductor's
-  compile cache was warm from the step benchmarks, so setup time (≤2.8 s) excludes a cold compile.
+- **Adam's two misses are near-misses.** With the graph, Adam peaked at 65.98% and 65.91% on seeds 2002 and
+  2003. 66% sits on Adam's plateau (8,000–10,000 steps), where rounding differences decide whether the target
+  is reached before the cap; the graphed and plain runs track each other within about a point at every
+  checkpoint. The fairest fast-Adam figure is plain Adam's steps at the graphed step cost: 8,330 × 0.42 ms ≈ 3.5 s.
+- **Step counts.** The notebook path is not bitwise deterministic: on the RX 6700 XT, seed 2001 took 2,860 and
+  then 3,240 steps in two identical runs, while Adam repeats exactly. Per-seed differences between the
+  implementations are within that.
+- **Setup is not in the training column.** Compiling and capturing took 9.8 s on the first seed and 0.0–0.1 s
+  after that (the compiled code is reused within the process).
+- **Evaluation is not in the training column either.** The notebook decodes the latents once per 2,000-image
+  test chunk; the optimised evaluation decodes once per evaluation (10.4 s → 1.7 s per run).
 
 ### Latent refinement (`notebooks/refine.ipynb`)
 
-`bench_refine.py`: the notebook's ViT-S/CIFAR-10 (50 windows of 2,048 tokens), 10 Adam steps per window,
-2 windows per batch (8 does not fit in 12 GB with math attention).
+`bench_refine.py`: the notebook's ViT-S/CIFAR-10 (50 windows of 2,048 tokens), 10 Adam steps per window, lr 0.05.
 
-| decoder | ms/step | total s | mean masked rel. error | ViT top-1 after refinement |
-|---|---:|---:|---:|---:|
-| Theta's notebook path | 462 | 121.0 | 0.2457 | 58.8% |
-| device-side, fp32 | 441 | 115.5 | 0.2457 | |
-| device-side, fp16 | 378 | 99.2 | 0.2459 | 59.0% |
+| decoder | 8 windows per batch: ms/step | total s | peak GB | 2 per batch: ms/step | mean masked rel. error | ViT top-1 after |
+|---|---:|---:|---:|---:|---:|---:|
+| Theta's notebook path | 280 | 18.6 | 11.6 | 73 | 0.2457 | 58.7% |
+| device-side, fp32 | 256 | 16.7 | 7.7 | 65 | 0.2457 | 58.7% |
+| device-side, bf16 under autocast | 52 | 3.6 | 6.2 | 14 | 0.2456 | 58.7% |
+| device-side, bf16 weights cast once | **52** | **3.5** | 6.2 | 14 | 0.2456 | 58.7% |
 
-The ViT is 85.1% before encoding and 39.6% decoded without refinement. Theta's README gives 85.1%, 39.2%
-and 60.9% after refinement for the same network and backbone.
+The ViT is 85.1% before encoding and 39.6% decoded without refinement; Theta's README gives 85.1%, 39.2% and
+60.9% after refinement for the same network and backbone. Refinement works on thousands of tokens per step, so
+it is compute-bound: the gain is bf16 with flash attention, and casting the weights once barely matters here.
 
-Refinement works on 4,096 tokens per step, so it is compute-bound and the per-step overheads that dominate
-latent optimisation barely matter (−5%). fp16 gives −18% at the same error. About 40% of the step here is
-attention through PyTorch's math fallback (fp32, materialised 2048×2048 scores): RDNA2 has no flash or
-memory-efficient SDPA kernel, so this table says little about an H100.
+## Other GPUs
 
-## Where the time went, and what changed
+The same scripts, before the H100 run:
 
-All changes are in `theta_perf/fastdecode.py` and `theta_perf/lopt.py`; Theta's code is used unmodified.
+| GPU | dtype | notebook step | optimised step | | time to 66%: notebook → optimised | plain Adam |
+|---|---|---:|---:|---:|---:|---:|
+| H100 SXM 80 GB | bf16 | 17.69 ms | 1.41 ms | 12.5× | 43.6 → 4.2 s | 11.4 s |
+| RTX PRO 2000 Blackwell (laptop, 8 GB) | bf16 | 16.69 ms | 3.95 ms | 4.2× | 60.4 → 13.3 s | 11.7 s |
+| Radeon RX 6700 XT (RDNA2, 12 GB, ROCm) | fp16 | 23.28 ms | 10.98 ms | 2.1× | 73.5 → 34.6 s | 28.0 s |
+
+- **Laptop:** run pinned to the P-cores (`CPUS=0-7`): the notebook path does real CPU work every step and, with
+  one PyTorch thread per core, waited on the E-cores (51–64 ms per step unpinned). The charger could not keep up
+  with the load, so the GPU may have been power-limited; the refinement variants after the reference ran on
+  battery. Refinement used 2 windows per batch (8 does not fit in 8 GB). Log: `results/log_cuda_queue.txt`.
+- **RX 6700 XT:** no tensor cores and only the math attention path. rocBLAS's default fp16 kernel for the MLP
+  down-projection at 126 tokens ran at 2.0 TFLOPS; PyTorch TunableOp picked one 4.1× faster, which was the
+  largest gain on that card (step ladder in `results/step_amd-radeon-graphics_theta-200M.json`). Tune only the
+  decoder's shapes (`bench_gemm.py`) and run with `PYTORCH_TUNABLEOP_TUNING=0`: tuning every shape in the step
+  crashed the GPU on this card.
+- Both ran before cuDNN attention was disabled (below). On ROCm that setting does nothing; on the laptop the
+  eager bf16 variants may have used cuDNN attention.
+
+## What changed
+
+All changes are in `theta_perf/fastdecode.py` and `theta_perf/lopt.py`.
 
 1. **Detokenisation on the device.** The notebook's `decode(z)` copies the decoded tokens to the CPU, rebuilds
-   the token layout by re-tokenising the reference state dict, runs per-tensor argsorts, deep-copies the
-   state dict, and copies every tensor back to the GPU, all inside autograd, every step. `build_index` runs
-   Theta's own detokeniser once on token *indices*, which yields a gather index; decoding is then one
-   `take` on the device. Same layout by construction (`test_index_is_the_detokenizer_bitwise`).
-2. **Constant conditioning cached.** The description signal, LAPE vectors and positions do not change
-   between steps, so the AdaLN modulations of every block and the position term are computed once. The
-   description is the same vector for every token of a window, so the modulations are kept as one row per
-   window instead of one per token.
-3. **Half-precision weights cast once.** `torch.autocast` re-casts every weight on every call because its cast
-   cache only holds tensors that require grad, and Theta's weights are frozen: for the 200M decoder
-   (111M parameters) that is about 450 MB read and 220 MB written per step. The fp16 path keeps one half
-   copy and mirrors autocast's numerics (residual stream, norms and modulations in fp32).
+   the token layout by re-tokenising the reference state dict, runs per-tensor argsorts, deep-copies the state
+   dict, and copies every tensor back to the GPU, inside autograd, every step. `build_index` runs Theta's own
+   detokeniser once on token *indices*, which yields a gather index; decoding is then one `take` on the device.
+   Same layout by construction (`test_index_is_the_detokenizer_bitwise`).
+2. **Constant conditioning cached.** The description signal, LAPE vectors and positions do not change between
+   steps, so the AdaLN modulations of every block and the position term are computed once, as one row per
+   window rather than one per token.
+3. **Half-precision weights cast once.** `torch.autocast` re-casts every weight on every call, because its cast
+   cache only holds tensors that require grad and Theta's weights are frozen: for the 200M decoder (111M
+   parameters) that is about 450 MB read and 220 MB written per step. The half path keeps one bf16/fp16 copy;
+   the residual stream, norms and modulations stay in fp32.
 4. **`torch.compile`** of the decoder fuses the LayerNorm/modulation/gate/residual chains around the GEMMs
-   (about 1,210 kernels per step → 640).
-5. **GEMM selection (ROCm).** At 126 tokens, rocBLAS's default for the MLP down-projection in fp16
-   (`126×4096 @ 4096×1024`) runs at 2.0 TFLOPS against 6–11 for the other shapes (`bench_gemm.py`).
-   PyTorch TunableOp picks a 4.1× faster kernel; per decoder layer, fp16 GEMM time drops from 1.30 to 0.69 ms.
-6. **Whole-step graph capture.** Decode, CNN forward, backward and the Adam update replay as one graph;
-   trainable state and optimizer moments are restored after the warm-up so the run starts where the notebook's
-   does. HIP graphs save less than CUDA graphs typically do (3–5% here).
+   (819 kernels per step → 349 on the H100).
+5. **Whole-step graph capture.** Decode, CNN forward, backward and the Adam update replay as one CUDA graph
+   (capturable Adam). Trainable state and optimizer moments are restored after the warm-up, so the run starts
+   where the notebook's does.
+6. **GEMM selection (ROCm only).** TunableOp for the one slow rocBLAS shape; no effect on NVIDIA.
 
-The optimised step is still 3.2× an Adam step on the 200M. What is left is mostly GEMM time: the decoder
-forward and its input-gradient are about 50 GFLOP per step for the 200M at 126 tokens, and this card reaches
-6–11 TFLOPS on those shapes.
+## Found along the way
+
+- **cuDNN attention under CUDA graph capture crashes on the H100** (torch 2.9.1+cu130): the graphed bf16 step
+  dies with an illegal memory access, then a core dump. It runs with flash or memory-efficient attention, so
+  `theta_perf/env.py` disables the cuDNN SDPA backend. Theta's fp32 notebook path never uses it.
+- **Autocast does not cache casts of frozen weights** (item 3 above). This applies to any frozen-backbone use
+  of Theta under `torch.autocast`, including the notebooks.
+- **The notebook path is not bitwise deterministic**, so step counts vary between identical runs (above).
+- **In a container, PyTorch can oversubscribe the CPU.** The pod showed 160 cores to `nproc` but had a quota of
+  17; one thread per visible core would slow the notebook path's CPU work. `cloud/pod_bench.sh` sets
+  `OMP_NUM_THREADS` from the quota.
 
 ## Correctness
 
-`tests/test_equivalence.py` (run on the GPU against the released Theta-200M):
+`tests/test_equivalence.py`, run on the GPU against the released Theta-200M (6 tests, passing on all three GPUs):
 
 - decoded tokens and latent gradients of the device-side fp32 decoder match Theta's decoder to 1e-4 relative,
   for the CNN and for a two-window ResNet-18 prefix with padding;
 - the gather reproduces Theta's `to_state_dict` bitwise for a full ResNet-18 (22 windows);
-- the fp16 path matches `torch.autocast` to a few fp16 ulps (autocast also runs the position mix and AdaLN
-  heads in fp16; the cached versions are fp32), and the bf16 path likewise;
-- the compiled fp16 decoder matches the eager one to fp16 rounding.
+- the bf16 and fp16 decoders with weights cast once are no less accurate than `torch.autocast`, both measured
+  against fp32, for outputs and latent gradients. In bf16 on the H100: max output error 0.8% of max|out| (mean
+  0.10%) against autocast's 1.8% (0.33%);
+- the compiled half-precision decoder matches the eager one to rounding.
 
-The run-to-target table above is the end-to-end check: same experiment, same seeds, step counts compared.
-
-## What carries over to an H100
-
-This card has no tensor cores, runs bf16 at 5.7 TFLOPS against 19.6 for fp16, has only the math attention
-path, and its graph replay keeps per-kernel dispatch overhead. Expected differences on Theta's hardware:
-
-- The decoder GEMMs are 50 GFLOP per 200M step: well under a millisecond in bf16 on an H100. The step there
-  should be bound by launches and host work (about 1,100 kernels and a GPU→CPU→GPU round-trip per step), so
-  device-side decoding, fusion and graph capture should matter *more* than here, and GEMM tuning less.
-- bf16 instead of fp16 (the scripts pick bf16 automatically on CUDA; `test_half_decoder_matches_autocast`
-  covers both).
-- Refinement would use flash attention.
-
-Not measured yet: I have not run this on NVIDIA hardware. The next step is the same scripts on an H100.
+The run-to-target and refinement tables are the end-to-end checks: same experiments and seeds, step counts and
+accuracy compared.
 
 ## Reproduce
 
 ```bash
 python -m venv .venv
-.venv/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm6.4   # or the CUDA build
+.venv/bin/pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu130  # or cu128 / rocm6.4
 .venv/bin/pip install -r requirements.txt
 git clone https://github.com/weightspacelabs/theta vendor/theta && git -C vendor/theta checkout 7953fb4
 
-.venv/bin/python -m pytest -q tests                                   # equivalence on the GPU
-.venv/bin/python bench_step.py --backbone theta-200M --synthetic      # step table (synthetic data: timing only)
-.venv/bin/python bench_gemm.py                                        # per-shape GEMM throughput
-BACKBONE=theta-200M ./run_lopt_queue.sh                               # run-to-target table (CIFAR-10)
-.venv/bin/python bench_refine.py --windows-per-batch 8 --accuracy     # refinement (8 per batch as in the notebook)
-.venv/bin/python report.py                                            # markdown tables from results/
+.venv/bin/python -m pytest -q tests      # equivalence on the GPU
+./run_cuda_queue.sh                      # NVIDIA: every table above (CPUS=0-7 pins a hybrid Intel CPU's P-cores)
+.venv/bin/python report.py               # markdown tables from results/
 ```
 
-ROCm on an RX 6700 XT: `export HSA_OVERRIDE_GFX_VERSION=10.3.0 HIP_VISIBLE_DEVICES=0`. TunableOp:
-tune the decoder shapes with `PYTORCH_TUNABLEOP_ENABLED=1 PYTORCH_TUNABLEOP_HIPBLASLT_ENABLED=0
-PYTORCH_TUNABLEOP_FILENAME=results/tunableop/gfx1030_%d.csv python bench_gemm.py`, then run with
-`PYTORCH_TUNABLEOP_TUNING=0` so only those shapes are used. Letting it tune every shape in the step crashed the
-GPU on this card (a rocBLAS candidate faulted), probably because gfx1031 runs on gfx1030 kernels here.
+On a rented GPU box (any Linux machine with an NVIDIA GPU and sshd; `cloud/pod_bench.sh` installs everything,
+records the machine, runs the tests and then the queue with refinement at 8 and 2 windows per batch):
+
+```bash
+cloud/remote.sh push   root@HOST PORT    # copy this working tree over ssh
+cloud/remote.sh start  root@HOST PORT    # run detached
+cloud/remote.sh status root@HOST PORT
+cloud/remote.sh fetch  root@HOST PORT    # results into pod-results/
+```
+
+ROCm on an RX 6700 XT: `export HSA_OVERRIDE_GFX_VERSION=10.3.0 HIP_VISIBLE_DEVICES=0`, then
+`BACKBONE=theta-200M ./run_lopt_queue.sh` and the individual scripts (`bench_step.py`, `bench_gemm.py`,
+`bench_refine.py`).
 
 Theta's code and weights are MIT-licensed (Weight Space Labs).

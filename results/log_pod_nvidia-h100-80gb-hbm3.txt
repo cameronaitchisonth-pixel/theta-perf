@@ -1,0 +1,491 @@
+
+== 2026-12-09T22:36:35+00:00 python environment
+GPU: NVIDIA H100 80GB HBM3, driver 595.112.07 -> torch 2.9.1+cu130; nproc=160, cpu quota=17, OMP_NUM_THREADS=17
+
+== 2026-12-09T22:38:37+00:00 theta source
+
+== 2026-12-09T22:38:39+00:00 downloads (CIFAR-10, Theta-200M, Theta-1B, ViT-S)
+  0%|          | 0.00/170M [00:00<?, ?B/s]  0%|          | 32.8k/170M [00:00<10:32, 270kB/s]  0%|          | 65.5k/170M [00:00<10:06, 281kB/s]  0%|          | 98.3k/170M [00:00<10:00, 284kB/s]  0%|          | 229k/170M [00:00<04:36, 616kB/s]   0%|          | 426k/170M [00:00<02:49, 1.00MB/s]  1%|          | 885k/170M [00:00<01:24, 2.00MB/s]  1%|          | 1.77M/170M [00:00<00:44, 3.82MB/s]  1%|▏         | 2.56M/170M [00:00<00:33, 4.94MB/s]  2%|▏         | 3.54M/170M [00:01<00:26, 6.32MB/s]  3%|▎         | 4.33M/170M [00:01<00:24, 6.72MB/s]  3%|▎         | 5.21M/170M [00:01<00:22, 7.33MB/s]  4%|▎         | 6.13M/170M [00:01<00:21, 7.63MB/s]  4%|▍         | 7.01M/170M [00:01<00:20, 7.86MB/s]  5%|▍         | 7.83M/170M [00:01<00:20, 7.79MB/s]  5%|▌         | 8.62M/170M [00:01<00:21, 7.42MB/s]  6%|▌         | 9.50M/170M [00:01<00:20, 7.76MB/s]  6%|▌         | 10.3M/170M [00:01<00:20, 7.79MB/s]  7%|▋         | 11.2M/170M [00:01<00:19, 8.19MB/s]  7%|▋         | 12.1M/170M [00:02<00:19, 8.11MB/s]  8%|▊         | 13.0M/170M [00:02<00:18, 8.48MB/s]  8%|▊         | 13.9M/170M [00:02<00:18, 8.30MB/s]  9%|▊         | 14.8M/170M [00:02<00:18, 8.51MB/s]  9%|▉         | 15.8M/170M [00:02<00:17, 8.67MB/s] 10%|▉         | 16.7M/170M [00:02<00:17, 8.67MB/s] 10%|█         | 17.7M/170M [00:02<00:16, 9.15MB/s] 11%|█         | 19.1M/170M [00:02<00:14, 10.3MB/s] 12%|█▏        | 20.5M/170M [00:02<00:13, 11.4MB/s] 13%|█▎        | 21.9M/170M [00:03<00:12, 11.8MB/s] 14%|█▍        | 24.0M/170M [00:03<00:09, 14.7MB/s] 15%|█▍        | 25.5M/170M [00:03<00:10, 13.4MB/s] 16%|█▌        | 26.9M/170M [00:03<00:11, 12.5MB/s] 17%|█▋        | 28.2M/170M [00:03<00:12, 11.3MB/s] 17%|█▋        | 29.4M/170M [00:03<00:12, 11.4MB/s] 18%|█▊        | 30.9M/170M [00:03<00:11, 12.4MB/s] 19%|█▉        | 32.2M/170M [00:03<00:11, 12.1MB/s] 20%|█▉        | 33.5M/170M [00:03<00:13, 10.5MB/s] 20%|██        | 34.9M/170M [00:04<00:11, 11.5MB/s] 21%|██▏       | 36.6M/170M [00:04<00:10, 12.8MB/s] 22%|██▏       | 38.0M/170M [00:04<00:10, 13.1MB/s] 23%|██▎       | 39.7M/170M [00:04<00:09, 14.2MB/s] 24%|██▍       | 41.3M/170M [00:04<00:08, 14.5MB/s] 25%|██▌       | 42.8M/170M [00:04<00:08, 14.7MB/s] 26%|██▋       | 44.9M/170M [00:04<00:07, 16.5MB/s] 27%|██▋       | 46.6M/170M [00:04<00:07, 15.6MB/s] 28%|██▊       | 48.2M/170M [00:04<00:08, 14.5MB/s] 29%|██▉       | 50.0M/170M [00:05<00:07, 15.5MB/s] 30%|███       | 51.8M/170M [00:05<00:07, 15.9MB/s] 31%|███▏      | 53.4M/170M [00:05<00:07, 15.6MB/s] 32%|███▏      | 55.1M/170M [00:05<00:07, 15.4MB/s] 33%|███▎      | 56.9M/170M [00:05<00:07, 15.8MB/s] 34%|███▍      | 58.8M/170M [00:05<00:06, 16.7MB/s] 35%|███▌      | 60.5M/170M [00:05<00:07, 15.5MB/s] 37%|███▋      | 62.3M/170M [00:05<00:06, 16.0MB/s] 37%|███▋      | 63.9M/170M [00:05<00:06, 16.0MB/s] 39%|███▊      | 66.0M/170M [00:06<00:06, 17.2MB/s] 40%|████      | 69.0M/170M [00:06<00:05, 19.7MB/s] 42%|████▏     | 72.3M/170M [00:06<00:04, 21.6MB/s] 44%|████▍     | 75.6M/170M [00:06<00:04, 22.8MB/s] 46%|████▌     | 78.8M/170M [00:06<00:03, 23.4MB/s] 49%|████▊     | 82.7M/170M [00:06<00:03, 27.5MB/s] 50%|█████     | 85.6M/170M [00:06<00:03, 26.3MB/s] 52%|█████▏    | 88.2M/170M [00:06<00:03, 25.9MB/s] 53%|█████▎    | 91.0M/170M [00:06<00:03, 25.2MB/s] 55%|█████▍    | 93.7M/170M [00:07<00:03, 24.4MB/s] 57%|█████▋    | 97.3M/170M [00:07<00:02, 24.9MB/s] 59%|█████▉    | 101M/170M [00:07<00:02, 28.8MB/s]  61%|██████    | 104M/170M [00:07<00:02, 27.6MB/s] 63%|██████▎   | 107M/170M [00:07<00:02, 26.2MB/s] 64%|██████▍   | 110M/170M [00:07<00:02, 25.3MB/s] 66%|██████▌   | 112M/170M [00:07<00:02, 24.6MB/s] 67%|██████▋   | 115M/170M [00:07<00:02, 23.9MB/s] 69%|██████▉   | 118M/170M [00:08<00:02, 23.7MB/s] 71%|███████   | 121M/170M [00:08<00:02, 24.5MB/s] 73%|███████▎  | 124M/170M [00:08<00:01, 24.3MB/s] 75%|███████▌  | 128M/170M [00:08<00:01, 25.4MB/s] 77%|███████▋  | 131M/170M [00:08<00:01, 24.9MB/s] 79%|███████▊  | 134M/170M [00:08<00:01, 24.9MB/s] 81%|████████  | 138M/170M [00:08<00:01, 25.7MB/s] 83%|████████▎ | 142M/170M [00:08<00:00, 29.0MB/s] 85%|████████▌ | 145M/170M [00:09<00:00, 27.4MB/s] 87%|████████▋ | 148M/170M [00:09<00:00, 26.4MB/s] 88%|████████▊ | 151M/170M [00:09<00:00, 25.5MB/s] 91%|█████████ | 154M/170M [00:09<00:00, 25.7MB/s] 93%|█████████▎| 158M/170M [00:09<00:00, 29.2MB/s] 95%|█████████▍| 161M/170M [00:09<00:00, 27.8MB/s] 96%|█████████▋| 164M/170M [00:09<00:00, 26.6MB/s] 98%|█████████▊| 167M/170M [00:09<00:00, 25.7MB/s] 99%|█████████▉| 170M/170M [00:10<00:00, 24.9MB/s]100%|██████████| 170M/170M [00:10<00:00, 17.0MB/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 8314.89it/s]
+Loading weights:   0%|          | 0/285 [00:00<?, ?it/s]Loading weights: 100%|██████████| 285/285 [00:00<00:00, 9518.69it/s]
+downloads ok
+
+== 2026-12-09T22:39:45+00:00 machine record
+date: 2026-12-09T22:39:45+00:00
+source: b607b83-dirty, theta: 7953fb4206bb00522661e397c56a4da22c9bd74d
+name, driver_version, memory.total [MiB], power.limit [W], power.max_limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz], pcie.link.gen.max
+NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W, 700.00 W, 1980 MHz, 2619 MHz, 5
+CPU(s):                                  160
+Model name:                              Intel(R) Xeon(R) Platinum 8468
+Thread(s) per core:                      2
+Socket(s):                               2
+NUMA node(s):                            2
+nproc: 160, cgroup cpu.max: 1700000 100000, OMP_NUM_THREADS: 17
+               total        used        free      shared  buff/cache   available
+Mem:            1511         123         712          20         703        1387
+python 3.12.3 | torch 2.9.1+cu130 | cuda 13.0 | cudnn 91300
+_CudaDeviceProperties(name='NVIDIA H100 80GB HBM3', major=9, minor=0, total_memory=81081MB, multi_processor_count=132, uuid=1b18d75d-b7cc-6eb4-1d15-e34dd002336b, pci_bus_id=23, pci_device_id=0, pci_domain_id=0, L2_cache_size=50MB)
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+
+== 2026-12-09T22:39:52+00:00 equivalence tests
+....F.                                                                   [100%]
+=================================== FAILURES ===================================
+_________________ test_half_decoder_matches_autocast[bfloat16] _________________
+
+pipe = WeightSpacePipeline {
+  "_class_name": "WeightSpacePipeline",
+  "_diffusers_version": "0.43.0",
+  "amp_dtype": "bfloat...tokenizer_config": {},
+  "use_amp": false,
+  "window_config": {
+    "pad_windows": true,
+    "window_size": 2048
+  }
+}
+
+dtype = 'bfloat16'
+
+    @pytest.mark.parametrize("dtype", ["float16", "bfloat16"])
+    def test_half_decoder_matches_autocast(pipe, dtype):
+        """compute_dtype reproduces torch.autocast numerics (weights cast once instead of every call)."""
+        dt = getattr(torch, dtype)
+        state_dict = _cnn()
+        windows = _windows(pipe, state_dict, True)
+        model = pipe.model
+        ae = model.autoencoder
+        pos = torch.stack([w.pos for w in windows]).to(DEVICE)
+        sig = {k: torch.stack([w.signals[k] for w in windows]).to(DEVICE) for k in windows[0].signals}
+        with torch.no_grad():
+            z = torch.stack(model.encode([w.tokens for w in windows], [w.pos for w in windows],
+                                         signals=[w.signals for w in windows])).to(DEVICE)
+        z_ref = z.clone().requires_grad_()
+        with torch.autocast(DEVICE, dtype=dt):
+            ref = ae.decoder(z_ref, pos, ae._conditions("decoder", ae._prepare_signals(sig, "decoder", 1)))
+        g = torch.randn_like(ref.float())
+        (ref.float() * g).sum().backward()
+        dec = LatentDecoder(model, windows, state_dict, pipe.tokenizer, DEVICE, compute_dtype=dt)
+        z_h = z.clone().requires_grad_()
+        out = dec.tokens(z_h)
+        assert out.dtype == ref.dtype == dt
+        # autocast also runs the position `mix` and the AdaLN heads in half precision; the cached versions here are
+        # fp32, so the two differ by a few half-precision ulps
+        tol = 2e-2 if dt == torch.bfloat16 else 5e-3
+>       assert (out.float() - ref.float()).abs().max().item() <= tol * ref.float().abs().max().item()
+E       AssertionError: assert 0.0048828125 <= (0.02 * 0.240234375)
+E        +  where 0.0048828125 = <built-in method item of Tensor object at 0x7d665d523ed0>()
+E        +    where <built-in method item of Tensor object at 0x7d665d523ed0> = tensor(0.0049, device='cuda:0', grad_fn=<MaxBackward1>).item
+E        +      where tensor(0.0049, device='cuda:0', grad_fn=<MaxBackward1>) = <built-in method max of Tensor object at 0x7d6664577700>()
+E        +        where <built-in method max of Tensor object at 0x7d6664577700> = tensor([[[0.0015, 0.0010, 0.0000,  ..., 0.0013, 0.0018, 0.0006],\n         [0.0020, 0.0010, 0.0013,  ..., 0.0006, 0.000...02],\n         [0.0006, 0.0000, 0.0010,  ..., 0.0010, 0.0009, 0.0005]]],\n       device='cuda:0', grad_fn=<AbsBackward0>).max
+E        +          where tensor([[[0.0015, 0.0010, 0.0000,  ..., 0.0013, 0.0018, 0.0006],\n         [0.0020, 0.0010, 0.0013,  ..., 0.0006, 0.000...02],\n         [0.0006, 0.0000, 0.0010,  ..., 0.0010, 0.0009, 0.0005]]],\n       device='cuda:0', grad_fn=<AbsBackward0>) = <built-in method abs of Tensor object at 0x7d66645746e0>()
+E        +            where <built-in method abs of Tensor object at 0x7d66645746e0> = (tensor([[[-1.5926e-04,  1.1426e-01, -1.4941e-01,  ...,  1.8311e-03,\n          -3.0975e-03,  1.0925e-02],\n         [-1.....2959e-02,  ..., -4.5166e-03,\n          -1.5030e-03, -2.7618e-03]]], device='cuda:0',\n       grad_fn=<ToCopyBackward0>) - tensor([[[-0.0016,  0.1152, -0.1494,  ...,  0.0005, -0.0049,  0.0103],\n         [-0.1875, -0.1289, -0.0295,  ...,  0.0...     [ 0.0037, -0.0303, -0.0339,  ..., -0.0055, -0.0024, -0.0032]]],\n       device='cuda:0', grad_fn=<ToCopyBackward0>)).abs
+E        +              where tensor([[[-1.5926e-04,  1.1426e-01, -1.4941e-01,  ...,  1.8311e-03,\n          -3.0975e-03,  1.0925e-02],\n         [-1.....2959e-02,  ..., -4.5166e-03,\n          -1.5030e-03, -2.7618e-03]]], device='cuda:0',\n       grad_fn=<ToCopyBackward0>) = <built-in method float of Tensor object at 0x7d6664577340>()
+E        +                where <built-in method float of Tensor object at 0x7d6664577340> = tensor([[[-1.5926e-04,  1.1426e-01, -1.4941e-01,  ...,  1.8311e-03,\n          -3.0975e-03,  1.0925e-02],\n         [-1....5166e-03,\n          -1.5030e-03, -2.7618e-03]]], device='cuda:0', dtype=torch.bfloat16,\n       grad_fn=<ViewBackward0>).float
+E        +              and   tensor([[[-0.0016,  0.1152, -0.1494,  ...,  0.0005, -0.0049,  0.0103],\n         [-0.1875, -0.1289, -0.0295,  ...,  0.0...     [ 0.0037, -0.0303, -0.0339,  ..., -0.0055, -0.0024, -0.0032]]],\n       device='cuda:0', grad_fn=<ToCopyBackward0>) = <built-in method float of Tensor object at 0x7d6664576530>()
+E        +                where <built-in method float of Tensor object at 0x7d6664576530> = tensor([[[-0.0016,  0.1152, -0.1494,  ...,  0.0005, -0.0049,  0.0103],\n         [-0.1875, -0.1289, -0.0295,  ...,  0.0...03, -0.0339,  ..., -0.0055, -0.0024, -0.0032]]],\n       device='cuda:0', dtype=torch.bfloat16, grad_fn=<ViewBackward0>).float
+E        +  and   0.240234375 = <built-in method item of Tensor object at 0x7d669f1cb7f0>()
+E        +    where <built-in method item of Tensor object at 0x7d669f1cb7f0> = tensor(0.2402, device='cuda:0', grad_fn=<MaxBackward1>).item
+E        +      where tensor(0.2402, device='cuda:0', grad_fn=<MaxBackward1>) = <built-in method max of Tensor object at 0x7d69185802d0>()
+E        +        where <built-in method max of Tensor object at 0x7d69185802d0> = tensor([[[0.0016, 0.1152, 0.1494,  ..., 0.0005, 0.0049, 0.0103],\n         [0.1875, 0.1289, 0.0295,  ..., 0.0173, 0.006...86],\n         [0.0037, 0.0303, 0.0339,  ..., 0.0055, 0.0024, 0.0032]]],\n       device='cuda:0', grad_fn=<AbsBackward0>).max
+E        +          where tensor([[[0.0016, 0.1152, 0.1494,  ..., 0.0005, 0.0049, 0.0103],\n         [0.1875, 0.1289, 0.0295,  ..., 0.0173, 0.006...86],\n         [0.0037, 0.0303, 0.0339,  ..., 0.0055, 0.0024, 0.0032]]],\n       device='cuda:0', grad_fn=<AbsBackward0>) = <built-in method abs of Tensor object at 0x7d6918580370>()
+E        +            where <built-in method abs of Tensor object at 0x7d6918580370> = tensor([[[-0.0016,  0.1152, -0.1494,  ...,  0.0005, -0.0049,  0.0103],\n         [-0.1875, -0.1289, -0.0295,  ...,  0.0...     [ 0.0037, -0.0303, -0.0339,  ..., -0.0055, -0.0024, -0.0032]]],\n       device='cuda:0', grad_fn=<ToCopyBackward0>).abs
+E        +              where tensor([[[-0.0016,  0.1152, -0.1494,  ...,  0.0005, -0.0049,  0.0103],\n         [-0.1875, -0.1289, -0.0295,  ...,  0.0...     [ 0.0037, -0.0303, -0.0339,  ..., -0.0055, -0.0024, -0.0032]]],\n       device='cuda:0', grad_fn=<ToCopyBackward0>) = <built-in method float of Tensor object at 0x7d6664576530>()
+E        +                where <built-in method float of Tensor object at 0x7d6664576530> = tensor([[[-0.0016,  0.1152, -0.1494,  ...,  0.0005, -0.0049,  0.0103],\n         [-0.1875, -0.1289, -0.0295,  ...,  0.0...03, -0.0339,  ..., -0.0055, -0.0024, -0.0032]]],\n       device='cuda:0', dtype=torch.bfloat16, grad_fn=<ViewBackward0>).float
+
+tests/test_equivalence.py:131: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_equivalence.py::test_half_decoder_matches_autocast[bfloat16]
+1 failed, 5 passed in 55.30s
+!! failed in phase: equivalence tests
+
+== 2026-12-09T22:43:53+00:00 python environment
+GPU: NVIDIA H100 80GB HBM3, driver 595.112.07 -> torch 2.9.1+cu130; nproc=160, cpu quota=17, OMP_NUM_THREADS=17
+
+== 2026-12-09T22:43:58+00:00 theta source
+
+== 2026-12-09T22:43:58+00:00 downloads (CIFAR-10, Theta-200M, Theta-1B, ViT-S)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 8582.79it/s]
+Loading weights:   0%|          | 0/285 [00:00<?, ?it/s]Loading weights: 100%|██████████| 285/285 [00:00<00:00, 8504.93it/s]
+downloads ok
+
+== 2026-12-09T22:44:25+00:00 machine record
+date: 2026-12-09T22:44:25+00:00
+source: b607b83-dirty, theta: 7953fb4206bb00522661e397c56a4da22c9bd74d
+name, driver_version, memory.total [MiB], power.limit [W], power.max_limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz], pcie.link.gen.max
+NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W, 700.00 W, 1980 MHz, 2619 MHz, 5
+CPU(s):                                  160
+Model name:                              Intel(R) Xeon(R) Platinum 8468
+Thread(s) per core:                      2
+Socket(s):                               2
+NUMA node(s):                            2
+nproc: 160, cgroup cpu.max: 1700000 100000, OMP_NUM_THREADS: 17
+               total        used        free      shared  buff/cache   available
+Mem:            1511         120         715          20         703        1390
+python 3.12.3 | torch 2.9.1+cu130 | cuda 13.0 | cudnn 91300
+_CudaDeviceProperties(name='NVIDIA H100 80GB HBM3', major=9, minor=0, total_memory=81081MB, multi_processor_count=132, uuid=1b18d75d-b7cc-6eb4-1d15-e34dd002336b, pci_bus_id=23, pci_device_id=0, pci_domain_id=0, L2_cache_size=50MB)
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+
+== 2026-12-09T22:44:32+00:00 equivalence tests
+......                                                                   [100%]
+6 passed in 34.58s
+
+== 2026-12-09T22:45:17+00:00 measurement queue
+-- 2026-12-09T22:45:23+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=69.48, 700.00, 345, 26
+== step, theta-200M (with profile)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 8745.91it/s]
+adam                                  1.26 ms/step     1.00x adam
+adam-graph                            0.41 ms/step     0.33x adam
+latent-reference                     17.76 ms/step    14.09x adam
+latent-fast                          11.87 ms/step     9.42x adam
+latent-fast-graph                     3.91 ms/step     3.10x adam
+latent-fast-autocast-bfloat16        14.61 ms/step    11.60x adam
+latent-fast-bfloat16                 14.00 ms/step    11.11x adam
+Traceback (most recent call last):
+  File "/workspace/theta-perf/bench_step.py", line 100, in <module>
+    main()
+  File "/workspace/theta-perf/bench_step.py", line 85, in main
+    sec = time_steps(lambda: tr.step(batches.next()), n)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/theta-perf/theta_perf/env.py", line 51, in time_steps
+    sync()
+  File "/workspace/theta-perf/theta_perf/env.py", line 44, in sync
+    torch.cuda.synchronize()
+  File "/workspace/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 1083, in synchronize
+    return torch._C._cuda_synchronize()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+-- 2026-12-09T22:46:03+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=115.59, 700.00, 1980, 28
+== step, theta-1B
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/285 [00:00<?, ?it/s]Loading weights: 100%|██████████| 285/285 [00:00<00:00, 9641.38it/s]
+adam                                  1.25 ms/step     1.00x adam
+adam-graph                            0.41 ms/step     0.33x adam
+latent-reference                     23.12 ms/step    18.43x adam
+latent-fast                          17.24 ms/step    13.74x adam
+latent-fast-graph                    10.20 ms/step     8.13x adam
+latent-fast-autocast-bfloat16        20.29 ms/step    16.17x adam
+latent-fast-bfloat16                 18.63 ms/step    14.85x adam
+Traceback (most recent call last):
+  File "/workspace/theta-perf/bench_step.py", line 100, in <module>
+    main()
+  File "/workspace/theta-perf/bench_step.py", line 85, in main
+    sec = time_steps(lambda: tr.step(batches.next()), n)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/theta-perf/theta_perf/env.py", line 51, in time_steps
+    sync()
+  File "/workspace/theta-perf/theta_perf/env.py", line 44, in sync
+    torch.cuda.synchronize()
+  File "/workspace/theta-perf/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 1083, in synchronize
+    return torch._C._cuda_synchronize()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+-- 2026-12-09T22:46:34+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=118.03, 700.00, 1980, 28
+== GEMM throughput at 126 tokens
+float32   c_attn       fwd  X@W^T  126x1024x3072        28.9 us  27.43 TFLOPS
+float32   c_attn       bwd  dY@W  126x3072x1024        29.8 us  26.61 TFLOPS
+float32   attn.c_proj  fwd  X@W^T  126x1024x1024        16.1 us  16.44 TFLOPS
+float32   attn.c_proj  bwd  dY@W  126x1024x1024        13.9 us  19.07 TFLOPS
+float32   mlp.c_fc     fwd  X@W^T  126x1024x4096        35.8 us  29.56 TFLOPS
+float32   mlp.c_fc     bwd  dY@W  126x4096x1024        33.5 us  31.59 TFLOPS
+float32   mlp.c_proj   fwd  X@W^T  126x4096x1024        39.4 us  26.84 TFLOPS
+float32   mlp.c_proj   bwd  dY@W  126x1024x4096        33.8 us  31.27 TFLOPS
+float32   per layer (fwd + input-grad): 0.231 ms
+
+float16   c_attn       fwd  X@W^T  126x1024x3072        11.4 us  69.61 TFLOPS
+float16   c_attn       bwd  dY@W  126x3072x1024        10.0 us  78.97 TFLOPS
+float16   attn.c_proj  fwd  X@W^T  126x1024x1024        10.7 us  24.64 TFLOPS
+float16   attn.c_proj  bwd  dY@W  126x1024x1024         9.1 us  29.14 TFLOPS
+float16   mlp.c_fc     fwd  X@W^T  126x1024x4096        10.3 us  102.20 TFLOPS
+float16   mlp.c_fc     bwd  dY@W  126x4096x1024         9.1 us  116.11 TFLOPS
+float16   mlp.c_proj   fwd  X@W^T  126x4096x1024        10.5 us  101.13 TFLOPS
+float16   mlp.c_proj   bwd  dY@W  126x1024x4096         9.0 us  117.08 TFLOPS
+float16   per layer (fwd + input-grad): 0.080 ms
+
+bfloat16  c_attn       fwd  X@W^T  126x1024x3072        10.1 us  78.53 TFLOPS
+bfloat16  c_attn       bwd  dY@W  126x3072x1024         9.4 us  84.34 TFLOPS
+bfloat16  attn.c_proj  fwd  X@W^T  126x1024x1024        10.3 us  25.71 TFLOPS
+bfloat16  attn.c_proj  bwd  dY@W  126x1024x1024         9.0 us  29.37 TFLOPS
+bfloat16  mlp.c_fc     fwd  X@W^T  126x1024x4096        10.1 us  104.35 TFLOPS
+bfloat16  mlp.c_fc     bwd  dY@W  126x4096x1024         9.1 us  116.64 TFLOPS
+bfloat16  mlp.c_proj   fwd  X@W^T  126x4096x1024        10.6 us  99.97 TFLOPS
+bfloat16  mlp.c_proj   bwd  dY@W  126x1024x4096         9.7 us  109.41 TFLOPS
+bfloat16  per layer (fwd + input-grad): 0.078 ms
+
+-> /workspace/theta-perf/results/gemm_nvidia-h100-80gb-hbm3_T126_d1024.json
+float32   c_attn       fwd  X@W^T  126x1536x4608        53.5 us  33.35 TFLOPS
+float32   c_attn       bwd  dY@W  126x4608x1536        51.5 us  34.60 TFLOPS
+float32   attn.c_proj  fwd  X@W^T  126x1536x1536        24.6 us  24.20 TFLOPS
+float32   attn.c_proj  bwd  dY@W  126x1536x1536        23.8 us  24.96 TFLOPS
+float32   mlp.c_fc     fwd  X@W^T  126x1536x6144        67.3 us  35.36 TFLOPS
+float32   mlp.c_fc     bwd  dY@W  126x6144x1536        62.0 us  38.35 TFLOPS
+float32   mlp.c_proj   fwd  X@W^T  126x6144x1536        66.1 us  35.98 TFLOPS
+float32   mlp.c_proj   bwd  dY@W  126x1536x6144        67.7 us  35.14 TFLOPS
+float32   per layer (fwd + input-grad): 0.416 ms
+
+float16   c_attn       fwd  X@W^T  126x1536x4608        10.7 us  165.94 TFLOPS
+float16   c_attn       bwd  dY@W  126x4608x1536        10.3 us  172.59 TFLOPS
+float16   attn.c_proj  fwd  X@W^T  126x1536x1536        11.0 us  53.94 TFLOPS
+float16   attn.c_proj  bwd  dY@W  126x1536x1536         9.8 us  60.49 TFLOPS
+float16   mlp.c_fc     fwd  X@W^T  126x1536x6144        11.1 us  214.60 TFLOPS
+float16   mlp.c_fc     bwd  dY@W  126x6144x1536        12.3 us  193.68 TFLOPS
+float16   mlp.c_proj   fwd  X@W^T  126x6144x1536        12.3 us  193.67 TFLOPS
+float16   mlp.c_proj   bwd  dY@W  126x1536x6144         9.9 us  241.10 TFLOPS
+float16   per layer (fwd + input-grad): 0.087 ms
+
+bfloat16  c_attn       fwd  X@W^T  126x1536x4608        11.5 us  154.52 TFLOPS
+bfloat16  c_attn       bwd  dY@W  126x4608x1536        10.1 us  176.67 TFLOPS
+bfloat16  attn.c_proj  fwd  X@W^T  126x1536x1536        11.1 us  53.61 TFLOPS
+bfloat16  attn.c_proj  bwd  dY@W  126x1536x1536         9.8 us  60.85 TFLOPS
+bfloat16  mlp.c_fc     fwd  X@W^T  126x1536x6144        11.3 us  209.87 TFLOPS
+bfloat16  mlp.c_fc     bwd  dY@W  126x6144x1536        12.3 us  193.70 TFLOPS
+bfloat16  mlp.c_proj   fwd  X@W^T  126x6144x1536        12.2 us  194.23 TFLOPS
+bfloat16  mlp.c_proj   bwd  dY@W  126x1536x6144        10.4 us  228.29 TFLOPS
+bfloat16  per layer (fwd + input-grad): 0.089 ms
+
+-> /workspace/theta-perf/results/gemm_nvidia-h100-80gb-hbm3_T126_d1536.json
+-- 2026-12-09T22:46:46+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=174.90, 700.00, 1980, 28
+== TunableOp: tune the decoder's bf16 GEMM shapes, then use only those
+bfloat16  c_attn       fwd  X@W^T  126x1024x3072        13.6 us  58.47 TFLOPS
+bfloat16  c_attn       bwd  dY@W  126x3072x1024        12.1 us  65.37 TFLOPS
+bfloat16  attn.c_proj  fwd  X@W^T  126x1024x1024        13.4 us  19.74 TFLOPS
+bfloat16  attn.c_proj  bwd  dY@W  126x1024x1024        12.6 us  21.04 TFLOPS
+bfloat16  mlp.c_fc     fwd  X@W^T  126x1024x4096        11.7 us  90.17 TFLOPS
+bfloat16  mlp.c_fc     bwd  dY@W  126x4096x1024        10.6 us  99.80 TFLOPS
+bfloat16  mlp.c_proj   fwd  X@W^T  126x4096x1024        12.4 us  85.43 TFLOPS
+bfloat16  mlp.c_proj   bwd  dY@W  126x1024x4096        10.5 us  100.68 TFLOPS
+bfloat16  per layer (fwd + input-grad): 0.097 ms
+
+-> /workspace/theta-perf/results/gemm_nvidia-h100-80gb-hbm3_T126_d1024+tunableop.json
+
+== 2026-12-09T22:51:05+00:00 python environment
+GPU: NVIDIA H100 80GB HBM3, driver 595.112.07 -> torch 2.9.1+cu130; nproc=160, cpu quota=17, OMP_NUM_THREADS=17
+
+== 2026-12-09T22:51:11+00:00 theta source
+
+== 2026-12-09T22:51:11+00:00 downloads (CIFAR-10, Theta-200M, Theta-1B, ViT-S)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 8014.63it/s]
+Loading weights:   0%|          | 0/285 [00:00<?, ?it/s]Loading weights: 100%|██████████| 285/285 [00:00<00:00, 9652.43it/s]
+downloads ok
+
+== 2026-12-09T22:51:37+00:00 machine record
+date: 2026-12-09T22:51:37+00:00
+source: b607b83-dirty, theta: 7953fb4206bb00522661e397c56a4da22c9bd74d
+name, driver_version, memory.total [MiB], power.limit [W], power.max_limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz], pcie.link.gen.max
+NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W, 700.00 W, 1980 MHz, 2619 MHz, 5
+CPU(s):                                  160
+Model name:                              Intel(R) Xeon(R) Platinum 8468
+Thread(s) per core:                      2
+Socket(s):                               2
+NUMA node(s):                            2
+nproc: 160, cgroup cpu.max: 1700000 100000, OMP_NUM_THREADS: 17
+               total        used        free      shared  buff/cache   available
+Mem:            1511         138         677          20         723        1373
+python 3.12.3 | torch 2.9.1+cu130 | cuda 13.0 | cudnn 91300
+_CudaDeviceProperties(name='NVIDIA H100 80GB HBM3', major=9, minor=0, total_memory=81081MB, multi_processor_count=132, uuid=1b18d75d-b7cc-6eb4-1d15-e34dd002336b, pci_bus_id=23, pci_device_id=0, pci_domain_id=0, L2_cache_size=50MB)
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+
+== 2026-12-09T22:51:43+00:00 equivalence tests
+......                                                                   [100%]
+6 passed in 33.48s
+
+== 2026-12-09T22:52:28+00:00 measurement queue
+-- 2026-12-09T22:52:34+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=69.16, 700.00, 345, 27
+== step, theta-200M (with profile)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 9583.00it/s]
+adam                                  1.22 ms/step     1.00x adam
+adam-graph                            0.41 ms/step     0.34x adam
+latent-reference                     17.69 ms/step    14.45x adam
+latent-fast                          11.69 ms/step     9.55x adam
+latent-fast-graph                     3.93 ms/step     3.21x adam
+latent-fast-autocast-bfloat16        13.38 ms/step    10.93x adam
+latent-fast-bfloat16                 13.04 ms/step    10.65x adam
+latent-fast-bfloat16-graph            2.46 ms/step     2.01x adam
+latent-fast-bfloat16-compile          7.27 ms/step     5.94x adam
+latent-fast-bfloat16-compile-graph      1.41 ms/step     1.15x adam
+-> /workspace/theta-perf/results/step_nvidia-h100-80gb-hbm3_theta-200M.json
+-- 2026-12-09T22:53:39+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=119.18, 700.00, 1980, 29
+== step, theta-1B
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/285 [00:00<?, ?it/s]Loading weights: 100%|██████████| 285/285 [00:00<00:00, 9269.72it/s]
+adam                                  1.22 ms/step     1.00x adam
+adam-graph                            0.41 ms/step     0.33x adam
+latent-reference                     21.84 ms/step    17.83x adam
+latent-fast                          15.76 ms/step    12.87x adam
+latent-fast-graph                    10.31 ms/step     8.42x adam
+latent-fast-autocast-bfloat16        18.37 ms/step    15.00x adam
+latent-fast-bfloat16                 17.47 ms/step    14.26x adam
+latent-fast-bfloat16-graph            4.86 ms/step     3.97x adam
+latent-fast-bfloat16-compile          8.39 ms/step     6.85x adam
+latent-fast-bfloat16-compile-graph      2.74 ms/step     2.24x adam
+-> /workspace/theta-perf/results/step_nvidia-h100-80gb-hbm3_theta-1B.json
+-- 2026-12-09T22:54:49+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=117.53, 700.00, 1980, 29
+== GEMM throughput at 126 tokens
+float32   c_attn       fwd  X@W^T  126x1024x3072        29.0 us  27.32 TFLOPS
+float32   c_attn       bwd  dY@W  126x3072x1024        30.2 us  26.21 TFLOPS
+float32   attn.c_proj  fwd  X@W^T  126x1024x1024        15.9 us  16.64 TFLOPS
+float32   attn.c_proj  bwd  dY@W  126x1024x1024        14.0 us  18.94 TFLOPS
+float32   mlp.c_fc     fwd  X@W^T  126x1024x4096        34.9 us  30.28 TFLOPS
+float32   mlp.c_fc     bwd  dY@W  126x4096x1024        34.7 us  30.47 TFLOPS
+float32   mlp.c_proj   fwd  X@W^T  126x4096x1024        39.5 us  26.73 TFLOPS
+float32   mlp.c_proj   bwd  dY@W  126x1024x4096        34.7 us  30.48 TFLOPS
+float32   per layer (fwd + input-grad): 0.233 ms
+
+float16   c_attn       fwd  X@W^T  126x1024x3072        10.9 us  72.93 TFLOPS
+float16   c_attn       bwd  dY@W  126x3072x1024        10.2 us  77.40 TFLOPS
+float16   attn.c_proj  fwd  X@W^T  126x1024x1024        10.8 us  24.54 TFLOPS
+float16   attn.c_proj  bwd  dY@W  126x1024x1024         9.6 us  27.59 TFLOPS
+float16   mlp.c_fc     fwd  X@W^T  126x1024x4096        10.8 us  98.10 TFLOPS
+float16   mlp.c_fc     bwd  dY@W  126x4096x1024         9.6 us  110.26 TFLOPS
+float16   mlp.c_proj   fwd  X@W^T  126x4096x1024        11.0 us  96.33 TFLOPS
+float16   mlp.c_proj   bwd  dY@W  126x1024x4096         9.6 us  110.34 TFLOPS
+float16   per layer (fwd + input-grad): 0.082 ms
+
+bfloat16  c_attn       fwd  X@W^T  126x1024x3072        10.6 us  74.49 TFLOPS
+bfloat16  c_attn       bwd  dY@W  126x3072x1024        10.1 us  78.29 TFLOPS
+bfloat16  attn.c_proj  fwd  X@W^T  126x1024x1024        10.7 us  24.72 TFLOPS
+bfloat16  attn.c_proj  bwd  dY@W  126x1024x1024         9.6 us  27.58 TFLOPS
+bfloat16  mlp.c_fc     fwd  X@W^T  126x1024x4096        10.8 us  97.96 TFLOPS
+bfloat16  mlp.c_fc     bwd  dY@W  126x4096x1024         9.6 us  109.63 TFLOPS
+bfloat16  mlp.c_proj   fwd  X@W^T  126x4096x1024        10.7 us  98.39 TFLOPS
+bfloat16  mlp.c_proj   bwd  dY@W  126x1024x4096        10.0 us  106.17 TFLOPS
+bfloat16  per layer (fwd + input-grad): 0.082 ms
+
+-> /workspace/theta-perf/results/gemm_nvidia-h100-80gb-hbm3_T126_d1024.json
+float32   c_attn       fwd  X@W^T  126x1536x4608        53.2 us  33.51 TFLOPS
+float32   c_attn       bwd  dY@W  126x4608x1536        50.7 us  35.20 TFLOPS
+float32   attn.c_proj  fwd  X@W^T  126x1536x1536        24.2 us  24.59 TFLOPS
+float32   attn.c_proj  bwd  dY@W  126x1536x1536        23.3 us  25.52 TFLOPS
+float32   mlp.c_fc     fwd  X@W^T  126x1536x6144        66.5 us  35.77 TFLOPS
+float32   mlp.c_fc     bwd  dY@W  126x6144x1536        61.4 us  38.76 TFLOPS
+float32   mlp.c_proj   fwd  X@W^T  126x6144x1536        65.2 us  36.48 TFLOPS
+float32   mlp.c_proj   bwd  dY@W  126x1536x6144        66.8 us  35.60 TFLOPS
+float32   per layer (fwd + input-grad): 0.411 ms
+
+float16   c_attn       fwd  X@W^T  126x1536x4608        10.2 us  174.21 TFLOPS
+float16   c_attn       bwd  dY@W  126x4608x1536         9.9 us  179.49 TFLOPS
+float16   attn.c_proj  fwd  X@W^T  126x1536x1536        10.2 us  58.44 TFLOPS
+float16   attn.c_proj  bwd  dY@W  126x1536x1536         9.0 us  65.72 TFLOPS
+float16   mlp.c_fc     fwd  X@W^T  126x1536x6144        10.3 us  230.84 TFLOPS
+float16   mlp.c_fc     bwd  dY@W  126x6144x1536        12.1 us  196.44 TFLOPS
+float16   mlp.c_proj   fwd  X@W^T  126x6144x1536        12.1 us  196.61 TFLOPS
+float16   mlp.c_proj   bwd  dY@W  126x1536x6144         9.0 us  264.28 TFLOPS
+float16   per layer (fwd + input-grad): 0.083 ms
+
+bfloat16  c_attn       fwd  X@W^T  126x1536x4608        10.4 us  171.74 TFLOPS
+bfloat16  c_attn       bwd  dY@W  126x4608x1536         9.9 us  180.69 TFLOPS
+bfloat16  attn.c_proj  fwd  X@W^T  126x1536x1536        10.2 us  58.10 TFLOPS
+bfloat16  attn.c_proj  bwd  dY@W  126x1536x1536         9.2 us  64.44 TFLOPS
+bfloat16  mlp.c_fc     fwd  X@W^T  126x1536x6144        10.2 us  233.24 TFLOPS
+bfloat16  mlp.c_fc     bwd  dY@W  126x6144x1536        12.1 us  196.60 TFLOPS
+bfloat16  mlp.c_proj   fwd  X@W^T  126x6144x1536        12.0 us  197.51 TFLOPS
+bfloat16  mlp.c_proj   bwd  dY@W  126x1536x6144         9.4 us  253.45 TFLOPS
+bfloat16  per layer (fwd + input-grad): 0.083 ms
+
+-> /workspace/theta-perf/results/gemm_nvidia-h100-80gb-hbm3_T126_d1536.json
+-- 2026-12-09T22:55:02+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=168.37, 700.00, 1980, 28
+== TunableOp: tune the decoder's bf16 GEMM shapes, then use only those
+bfloat16  c_attn       fwd  X@W^T  126x1024x3072        11.9 us  66.46 TFLOPS
+bfloat16  c_attn       bwd  dY@W  126x3072x1024        12.1 us  65.74 TFLOPS
+bfloat16  attn.c_proj  fwd  X@W^T  126x1024x1024        12.5 us  21.12 TFLOPS
+bfloat16  attn.c_proj  bwd  dY@W  126x1024x1024        11.0 us  24.06 TFLOPS
+bfloat16  mlp.c_fc     fwd  X@W^T  126x1024x4096        11.6 us  91.39 TFLOPS
+bfloat16  mlp.c_fc     bwd  dY@W  126x4096x1024        10.9 us  97.25 TFLOPS
+bfloat16  mlp.c_proj   fwd  X@W^T  126x4096x1024        11.9 us  88.86 TFLOPS
+bfloat16  mlp.c_proj   bwd  dY@W  126x1024x4096        10.6 us  99.74 TFLOPS
+bfloat16  per layer (fwd + input-grad): 0.092 ms
+
+-> /workspace/theta-perf/results/gemm_nvidia-h100-80gb-hbm3_T126_d1024+tunableop.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 9588.03it/s]
+latent-fast-bfloat16-graph+tunableop      2.44 ms/step     1.99x adam
+latent-fast-bfloat16-compile-graph+tunableop      1.41 ms/step     1.15x adam
+-> /workspace/theta-perf/results/step_nvidia-h100-80gb-hbm3_theta-200M.json
+-- 2026-12-09T22:55:53+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=117.92, 700.00, 1980, 28
+== run to 66%, theta-200M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 9481.86it/s]
+seed 2001 adam                          8330 steps  train    11.4 s (  1.37 ms/step)  eval    3.2 s  setup   0.0 s
+seed 2001 adam-graph                    8280 steps  train     3.5 s (  0.42 ms/step)  eval    3.1 s  setup   0.0 s
+seed 2001 latent-reference              2790 steps  train    42.2 s ( 15.14 ms/step)  eval   10.2 s  setup   1.0 s
+seed 2001 latent-fast                   2710 steps  train    26.5 s (  9.79 ms/step)  eval    1.9 s  setup   0.0 s
+seed 2001 latent-fast-bfloat16-compile-graph  2970 steps  train     4.2 s (  1.41 ms/step)  eval    1.7 s  setup   9.8 s
+seed 2002 adam                          9290 steps  train    12.0 s (  1.29 ms/step)  eval    3.5 s  setup   0.0 s
+seed 2002 adam-graph                   10000 steps (not reached)  train     4.2 s (  0.42 ms/step)  eval    3.7 s  setup   0.0 s
+seed 2002 latent-reference              2810 steps  train    43.6 s ( 15.53 ms/step)  eval   10.4 s  setup   0.0 s
+seed 2002 latent-fast                   2560 steps  train    27.0 s ( 10.56 ms/step)  eval    1.9 s  setup   0.0 s
+seed 2002 latent-fast-bfloat16-compile-graph  2560 steps  train     3.5 s (  1.38 ms/step)  eval    1.5 s  setup   0.1 s
+seed 2003 adam                          8570 steps  train    11.5 s (  1.35 ms/step)  eval    3.2 s  setup   0.0 s
+seed 2003 adam-graph                   10000 steps (not reached)  train     4.2 s (  0.42 ms/step)  eval    3.7 s  setup   0.0 s
+seed 2003 latent-reference              3100 steps  train    48.2 s ( 15.56 ms/step)  eval   11.7 s  setup   0.0 s
+seed 2003 latent-fast                   3590 steps  train    37.2 s ( 10.36 ms/step)  eval    2.6 s  setup   0.0 s
+seed 2003 latent-fast-bfloat16-compile-graph  3680 steps  train     5.2 s (  1.41 ms/step)  eval    2.0 s  setup   0.0 s
+seed 2004 adam                          7570 steps  train    10.0 s (  1.32 ms/step)  eval    2.8 s  setup   0.0 s
+seed 2004 adam-graph                    7450 steps  train     3.1 s (  0.42 ms/step)  eval    2.8 s  setup   0.0 s
+seed 2004 latent-reference              3170 steps  train    47.5 s ( 14.99 ms/step)  eval   11.7 s  setup   0.0 s
+seed 2004 latent-fast                   3510 steps  train    35.9 s ( 10.23 ms/step)  eval    2.6 s  setup   0.0 s
+seed 2004 latent-fast-bfloat16-compile-graph  3250 steps  train     4.6 s (  1.41 ms/step)  eval    1.8 s  setup   0.1 s
+seed 2005 adam                          6680 steps  train     8.6 s (  1.29 ms/step)  eval    2.5 s  setup   0.0 s
+seed 2005 adam-graph                    7010 steps  train     2.9 s (  0.42 ms/step)  eval    2.6 s  setup   0.0 s
+seed 2005 latent-reference              2400 steps  train    36.5 s ( 15.21 ms/step)  eval    8.9 s  setup   0.0 s
+seed 2005 latent-fast                   2690 steps  train    27.6 s ( 10.27 ms/step)  eval    1.9 s  setup   0.0 s
+seed 2005 latent-fast-bfloat16-compile-graph  2400 steps  train     3.4 s (  1.41 ms/step)  eval    1.3 s  setup   0.0 s
+-> /workspace/theta-perf/results/lopt_nvidia-h100-80gb-hbm3_theta-200M.json
+-- 2026-12-09T23:05:58+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=120.16, 700.00, 1980, 32
+== refinement, 8 windows per batch
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 9922.04it/s]
+50 windows of 2048 tokens
+original 85.1%  decoded 39.6%
+/workspace/theta-perf/.venv/lib/python3.12/site-packages/torch/autograd/graph.py:841: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:270.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+reference           280.4 ms/step  total    18.6 s  err 0.2457  acc 58.7%  peak 11.6 GB
+fast                255.6 ms/step  total    16.7 s  err 0.2457  acc 58.7%  peak 7.7 GB
+fast-autocast-bfloat16     52.4 ms/step  total     3.6 s  err 0.2456  acc 58.7%  peak 6.2 GB
+fast-bfloat16        52.1 ms/step  total     3.5 s  err 0.2456  acc 58.7%  peak 6.2 GB
+-> /workspace/theta-perf/results/refine_nvidia-h100-80gb-hbm3_theta-200M_w8.json
+-- 2026-12-09T23:07:24+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=123.79, 700.00, 1980, 41
+== refinement, 2 windows per batch
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/157 [00:00<?, ?it/s]Loading weights: 100%|██████████| 157/157 [00:00<00:00, 11042.64it/s]
+50 windows of 2048 tokens
+original 85.1%  decoded 39.6%
+/workspace/theta-perf/.venv/lib/python3.12/site-packages/torch/autograd/graph.py:841: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:270.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+reference            72.6 ms/step  total    19.0 s  err 0.2457  acc 58.7%  peak 3.7 GB
+fast                 65.1 ms/step  total    17.1 s  err 0.2457  acc 58.7%  peak 2.7 GB
+fast-autocast-bfloat16     14.3 ms/step  total     3.9 s  err 0.2456  acc 58.7%  peak 2.5 GB
+fast-bfloat16        13.9 ms/step  total     3.8 s  err 0.2456  acc 58.7%  peak 2.5 GB
+-> /workspace/theta-perf/results/refine_nvidia-h100-80gb-hbm3_theta-200M_w2.json
+-- 2026-12-09T23:08:55+00:00 AC=? profile=? cpus=all threads=17 gpu[W,limit W,SM MHz,C]=126.61, 700.00, 1980, 41
+== done
+
+== 2026-12-09T23:08:55+00:00 done

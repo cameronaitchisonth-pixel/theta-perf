@@ -1,0 +1,48 @@
+{
+ "device": "NVIDIA H100 80GB HBM3 (CUDA 13.0)",
+ "torch": "2.9.1+cu130",
+ "theta_commit": "7953fb4206bb00522661e397c56a4da22c9bd74d",
+ "backbone": "theta-1B",
+ "variants": {
+  "adam": {
+   "ms_per_step": 1.2244790187105536,
+   "steps_timed": 50
+  },
+  "adam-graph": {
+   "ms_per_step": 0.4079301794990897,
+   "steps_timed": 50
+  },
+  "latent-reference": {
+   "ms_per_step": 21.83784224325791,
+   "steps_timed": 20
+  },
+  "latent-fast": {
+   "ms_per_step": 15.758289978839455,
+   "steps_timed": 50
+  },
+  "latent-fast-graph": {
+   "ms_per_step": 10.309134260751307,
+   "steps_timed": 50
+  },
+  "latent-fast-autocast-bfloat16": {
+   "ms_per_step": 18.371305679902434,
+   "steps_timed": 50
+  },
+  "latent-fast-bfloat16": {
+   "ms_per_step": 17.466307296417654,
+   "steps_timed": 50
+  },
+  "latent-fast-bfloat16-graph": {
+   "ms_per_step": 4.863649080507457,
+   "steps_timed": 50
+  },
+  "latent-fast-bfloat16-compile": {
+   "ms_per_step": 8.39370003901422,
+   "steps_timed": 50
+  },
+  "latent-fast-bfloat16-compile-graph": {
+   "ms_per_step": 2.7435265434905887,
+   "steps_timed": 50
+  }
+ }
+}

@@ -4,3 +4,6 @@ vendor/
 __pycache__/
 *.pyc
 results/traces/
+cloud/.known_hosts
+pod-results/
+SOURCE_REV

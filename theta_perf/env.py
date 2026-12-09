@@ -23,6 +23,12 @@ import torch  # noqa: E402
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
+# cuDNN attention crashes under CUDA graph capture on an H100 (torch 2.9.1+cu130: illegal memory access on replay,
+# core dump); with Flash or memory-efficient attention the same step runs. Only half precision can use it (the fp32
+# paths, Theta's reference included, never do), so it is off everywhere, to keep every half-precision variant on the
+# same attention kernels. Added after the RX 6700 XT and laptop runs; on ROCm this is a no-op.
+torch.backends.cuda.enable_cudnn_sdp(False)
+
 
 def device_name() -> str:
     if DEVICE != "cuda":
