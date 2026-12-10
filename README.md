@@ -1,11 +1,11 @@
-# theta-perf: Theta's latent-optimisation step, 12.5× faster on an H100
+# theta-perf: Theta's latent-optimisation step on an H100, 4.5× faster in fp32 and 12.5× in bf16
 
 [Theta](https://weightspacelabs.ai/theta/) (Weight Space Labs, 2026-12-08) can train a network by running Adam on
 its latents instead of its weights, and on the CIFAR-10 CNN that takes 2.8× fewer steps than Adam on the weights.
 The write-up compares steps, not time ("Steps, not time: a latent step costs 4–6× an Adam step with Theta-200M,
 10–15× with the 1B, and about 40× with the 3B"). This repo measures the step in wall-clock time, finds where the
-time goes, and makes it cheaper without changing what is computed. Theta's code is used unmodified; everything
-here is in `theta_perf/`.
+time goes, and makes it cheaper: 4.5× at Theta's fp32 numerics, 12.5× with the decoder's matmuls in bf16. Theta's
+code is used unmodified; everything here is in `theta_perf/`.
 
 ## Summary
 
@@ -13,11 +13,12 @@ On one H100 SXM, Theta-200M, the notebook's experiments (`notebooks/train.ipynb`
 
 | | Theta's notebook path | this repo | |
 |---|---:|---:|---:|
-| latent-optimisation step, Theta-200M | 17.69 ms | **1.41 ms** | 12.5× |
-| latent-optimisation step, Theta-1B | 21.84 ms | **2.74 ms** | 8.0× |
-| time to 66% CIFAR-10 accuracy (median of 5 seeds) | 43.6 s | **4.2 s** | 10.4× |
-| steps to 66% (median of 5 seeds) | 2,810 | 2,970 | unchanged |
-| refinement step (8 windows per batch, as in the notebook) | 280 ms | **52 ms** | 5.4× |
+| latent-optimisation step, Theta-200M, fp32 (Theta's numerics) | 17.69 ms | **3.93 ms** | 4.5× |
+| latent-optimisation step, Theta-200M, bf16 | 17.69 ms | **1.41 ms** | 12.5× |
+| latent-optimisation step, Theta-1B, bf16 | 21.84 ms | **2.74 ms** | 8.0× |
+| time to 66% CIFAR-10 accuracy, bf16 (median of 5 seeds) | 43.6 s | **4.2 s** | 10.4× |
+| steps to 66%, bf16 (median of 5 seeds) | 2,810 | 2,970 | unchanged |
+| refinement step, bf16 (8 windows per batch, as in the notebook) | 280 ms | **52 ms** | 5.4× |
 | ViT top-1 after refinement | 58.7% | 58.7% | identical |
 
 - **Most of the notebook's step is host work.** Of its 17.7 ms, 4.3 ms is GPU time. The rest is the round trip
@@ -25,9 +26,14 @@ On one H100 SXM, Theta-200M, the notebook's experiments (`notebooks/train.ipynb`
   ~820 kernels one at a time. The optimised step is 1.3 ms of GPU time in 1.41 ms.
 - **In wall time, latent optimisation now beats plain Adam on the weights** (4.2 s against 11.4 s) and is within
   1.2× of Adam captured as a CUDA graph (3.5 s). With the notebook path it takes 12× as long as the latter.
-- **Same computation.** Equivalence tests against Theta's decoder pass on the H100, an RTX PRO 2000 Blackwell
-  laptop GPU and an RX 6700 XT. The notebook path's median of 2,810 steps matches the 2,822 Theta reports for
-  this experiment, and the optimised paths' step counts are within the notebook path's own run-to-run variation.
+- **fp32 keeps Theta's numerics; bf16 gives most of the rest.** The device-side fp32 decoder matches Theta's
+  decoder to 1e-4 relative and, with the step captured as a CUDA graph, takes 3.93 ms (4.5×). The bf16 path
+  rounds the decoder's matmuls: its weights are cast to bf16 once, while the residual stream, norms and
+  modulations stay in fp32. Measured against fp32, its error is below that of running the same decoder under
+  `torch.autocast` (on the H100, 0.8% of max|out| at most against 1.8%). Its step counts to 66% are within the
+  notebook path's own run-to-run variation, and ViT accuracy after refinement is unchanged. The equivalence
+  tests pass on the H100, an RTX PRO 2000 Blackwell laptop GPU and an RX 6700 XT, and the notebook path's
+  median of 2,810 steps matches the 2,822 Theta reports for this experiment.
 
 Measured 2026-12-09 on an NVIDIA H100 80GB HBM3 (SXM, 700 W limit, driver 595.112.07) rented on Runpod,
 torch 2.9.1+cu130, bf16, 17 vCPUs of a 2× Xeon Platinum 8468 host, Theta at commit `7953fb4`. The GPU held its
